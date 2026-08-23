@@ -53,6 +53,7 @@ class Panel(ScreenPanel):
         self.z_hop_speed = 15.0
         self.z_hop = 5.0
         self._last_z_position = None
+        self._pending_zmax_position = None
         self.probe = self._printer.get_probe()
         if self.probe:
             self.x_offset = float(self.probe.get("x_offset", 0.0))
@@ -73,6 +74,10 @@ class Panel(ScreenPanel):
         position_endstop = stepper_z.get("position_endstop")
         self.z_position_endstop = (
             float(position_endstop) if position_endstop is not None else None
+        )
+        z_max_position = self.probe.get("z_max_position") if self.probe else None
+        self.z_max_position = (
+            float(z_max_position) if z_max_position is not None else None
         )
         self.bmc_points = self._printer.get_stat("bed_mesh", "bmc_points") or []
         logging.info(f"Offset X:{self.x_offset} Y:{self.y_offset} Z:{self.z_offset}")
@@ -253,16 +258,13 @@ class Panel(ScreenPanel):
             return
 
         self.buttons_homing()
-
-        self._screen._ws.api.gcode_script("SET_GCODE_OFFSET Z=0")
+        script = ["SET_GCODE_OFFSET Z=0"]
         if self._printer.config_section_exists("bed_mesh"):
-            self._screen._ws.api.gcode_script("BED_MESH_CLEAR")
+            script.append("BED_MESH_CLEAR")
         #if self._printer.get_stat("toolhead", "homed_axes") != "xyz":
         #    self._screen._ws.api.gcode_script("G28")
         #self._move_to_position(*self._get_calibration_location())
-        self._screen._ws.api.gcode_script("G28")
-        self._screen._ws.api.gcode_script("G0 Z10 F300")
-        self._screen._ws.api.gcode_script("G0 X0 Y0 F1000")
+        script.extend(("G28", "G0 Z10 F300", "G0 X0 Y0 F1000"))
         self.bmc_points = self._printer.get_stat('bed_mesh', 'bmc_points')
         #if "Z_ENDSTOP_CALIBRATE" in command:
         #    x_offset = y_offset = None
@@ -276,7 +278,19 @@ class Panel(ScreenPanel):
         #            self._screen._ws.api.gcode_script(f'G0 X{self.bmc_points[0][0]} Y{self.bmc_points[0][1]} F1000')
         #        else:
         #            self._screen._ws.api.gcode_script(f'G0 X{self.bmc_points[0][0] - x_offset} Y{self.bmc_points[0][1] - y_offset} F1000')
-        self._screen._ws.api.gcode_script(command)
+        if "ZMAX_PROBE_CALIBRATE" in command:
+            self._pending_zmax_position = None
+            self._update_offset_labels()
+        script.append(command)
+        # Keep preparation and calibration in one Klipper script. If homing or
+        # positioning fails, command dispatch stops before the upward probe.
+        self._screen._ws.api.gcode_script(
+            "\n".join(script), self._on_calibration_start_complete
+        )
+
+    def _on_calibration_start_complete(self, response, method, params):
+        if "error" in response:
+            self.buttons_not_calibrating()
 
     def _move_to_position(self, x, y):
         if not x or not y:
@@ -353,7 +367,14 @@ class Panel(ScreenPanel):
         return mid_x - self.x_offset, mid_y - self.y_offset
 
     def activate(self):
-        if self._printer.get_stat("manual_probe", "is_active"):
+        if self._printer.get_stat("probe", "zmax_calibration_pending"):
+            self._waiting_for_zmax_confirm = True
+            self._pending_zmax_position = self._printer.get_stat(
+                "probe", "zmax_pending_position"
+            )
+            self._update_offset_labels()
+            self.buttons_zmax_confirming()
+        elif self._printer.get_stat("manual_probe", "is_active"):
             self.buttons_calibrating()
         else:
             self.buttons_not_calibrating()
@@ -374,6 +395,13 @@ class Panel(ScreenPanel):
                     self.buttons_calibrating()
                 else:
                     self.buttons_not_calibrating()
+            if data.get("probe", {}).get("zmax_calibration_pending"):
+                self._waiting_for_zmax_confirm = True
+                self._pending_zmax_position = data["probe"].get(
+                    "zmax_pending_position"
+                )
+                self._update_offset_labels()
+                self.buttons_zmax_confirming()
             elif self._waiting_for_zmax_confirm:
                 self.buttons_zmax_confirming()
             if len(self.dropdown.get_model()) == 0 and self._printer.available_commands:
@@ -384,7 +412,15 @@ class Panel(ScreenPanel):
                 logging.info(data)
             elif "z max position is" in data.lower():
                 self._screen.show_popup_message(data)
+                measured = data.lower().split("z max position is", 1)[1]
+                try:
+                    self._pending_zmax_position = float(
+                        measured.split()[0].rstrip(".")
+                    )
+                except (IndexError, ValueError):
+                    logging.warning(f"Unable to parse Z max position: {data}")
                 self._waiting_for_zmax_confirm = True
+                self._update_offset_labels()
                 self.buttons_zmax_confirming()
                 logging.info(data)
             elif "fail" in data.lower() and "use testz" in data.lower():
@@ -405,6 +441,19 @@ class Panel(ScreenPanel):
 
     def _update_offset_labels(self):
         if "zoffset_saved" not in self.widgets:
+            return
+        if self._is_zmax_selected():
+            # SAVE=1 persists the measured upper reference as
+            # [probe].z_max_position after ACCEPT and SAVE_CONFIG.
+            self.widgets["offset_name"].set_text(_("Z Max") + ": ")
+            self.widgets["zoffset_saved"].set_text(
+                f"{self.z_max_position:.3f}"
+                if self.z_max_position is not None else "?"
+            )
+            self.widgets["zoffset"].set_text(
+                f"{self._pending_zmax_position:.3f}"
+                if self._pending_zmax_position is not None else "?"
+            )
             return
         if self._is_z_endstop_selected():
             # Z_ENDSTOP_CALIBRATE saves position_endstop, not probe.z_offset.

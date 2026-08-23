@@ -1051,10 +1051,10 @@ msgid "New"
 msgstr "新的值"
 
 msgid "Raise Nozzle"
-msgstr "升高喷嘴"
+msgstr "下降Z平台"
 
 msgid "Lower Nozzle"
-msgstr "降低喷嘴"
+msgstr "抬升Z平台"
 
 msgid "Abort"
 msgstr "中止"

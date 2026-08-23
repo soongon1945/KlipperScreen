@@ -52,6 +52,7 @@ class Panel(ScreenPanel):
     def initialize_probe_params(self):
         self.z_hop_speed = 15.0
         self.z_hop = 5.0
+        self._last_z_position = None
         self.probe = self._printer.get_probe()
         if self.probe:
             self.x_offset = float(self.probe.get("x_offset", 0.0))
@@ -65,6 +66,14 @@ class Panel(ScreenPanel):
             self.x_offset = 0.0
             self.y_offset = 0.0
             self.z_offset = 0.0
+        stepper_z = (
+            self._printer.get_config_section("stepper_z")
+            if self._printer.config_section_exists("stepper_z") else {}
+        )
+        position_endstop = stepper_z.get("position_endstop")
+        self.z_position_endstop = (
+            float(position_endstop) if position_endstop is not None else None
+        )
         self.bmc_points = self._printer.get_stat("bed_mesh", "bmc_points") or []
         logging.info(f"Offset X:{self.x_offset} Y:{self.y_offset} Z:{self.z_offset}")
 
@@ -75,11 +84,13 @@ class Panel(ScreenPanel):
         pos = Gtk.Grid(row_homogeneous=True, column_homogeneous=True)
         pos.attach(self.widgets["zposition"], 0, 1, 2, 1)
 
-        if self.probe:
-            pos.attach(Gtk.Label(label=_("Probe Offset") + ": "), 0, 2, 2, 1)
+        if self.probe or self.z_position_endstop is not None:
+            self.widgets["offset_name"] = Gtk.Label()
+            self.widgets["zoffset_saved"] = Gtk.Label()
+            pos.attach(self.widgets["offset_name"], 0, 2, 2, 1)
             pos.attach(Gtk.Label(label=_("Saved")), 0, 3, 1, 1)
             pos.attach(Gtk.Label(label=_("New")), 1, 3, 1, 1)
-            pos.attach(Gtk.Label(label=f"{self.z_offset:.3f}"), 0, 4, 1, 1)
+            pos.attach(self.widgets["zoffset_saved"], 0, 4, 1, 1)
             pos.attach(self.widgets["zoffset"], 1, 4, 1, 1)
 
         for label in pos.get_children():
@@ -110,6 +121,7 @@ class Panel(ScreenPanel):
         active_iter = self.dropdown.get_active_iter()
         if active_iter is not None:
             self._selected_command = self.dropdown.get_model()[active_iter][0]
+        self._update_offset_labels()
 
         distgrid = Gtk.Grid()
         for j, i in enumerate(self.distances):
@@ -170,6 +182,7 @@ class Panel(ScreenPanel):
         self._selected_command = selected
         if self._waiting_for_zmax_confirm and "ZMAX_PROBE_CALIBRATE" not in selected:
             self._waiting_for_zmax_confirm = False
+        self._update_offset_labels()
         logging.debug(f"Selected {selected}")
 
     def set_commands(self):
@@ -352,6 +365,11 @@ class Panel(ScreenPanel):
             elif "gcode_move" in data and "gcode_position" in data["gcode_move"]:
                 self.update_position(data["gcode_move"]["gcode_position"])
             if "manual_probe" in data:
+                z_position = data["manual_probe"].get("z_position")
+                if z_position is not None:
+                    # This is the same kinematic Z consumed by Klipper's
+                    # Z_ENDSTOP_CALIBRATE finalize calculation.
+                    self.update_position((0.0, 0.0, z_position))
                 if data["manual_probe"]["is_active"]:
                     self.buttons_calibrating()
                 else:
@@ -376,7 +394,44 @@ class Panel(ScreenPanel):
 
     def update_position(self, position):
         self.widgets["zposition"].set_text(f"Z: {position[2]:.3f}")
-        self.widgets["zoffset"].set_text(f"{abs(position[2] - self.z_offset):.3f}")
+        self._last_z_position = position[2]
+        self._update_offset_labels()
+
+    def _is_z_endstop_selected(self):
+        return (
+            self._selected_command is not None
+            and "Z_ENDSTOP_CALIBRATE" in self._selected_command
+        )
+
+    def _update_offset_labels(self):
+        if "zoffset_saved" not in self.widgets:
+            return
+        if self._is_z_endstop_selected():
+            # Z_ENDSTOP_CALIBRATE saves position_endstop, not probe.z_offset.
+            # Mirror Klipper's z_endstop_finalize formula so the value shown
+            # to the operator is the value SAVE_CONFIG will persist.
+            self.widgets["offset_name"].set_text(_("Endstop") + ": ")
+            if self.z_position_endstop is None:
+                self.widgets["zoffset_saved"].set_text("?")
+                self.widgets["zoffset"].set_text("?")
+                return
+            self.widgets["zoffset_saved"].set_text(
+                f"{self.z_position_endstop:.3f}"
+            )
+            if self._last_z_position is None:
+                self.widgets["zoffset"].set_text("?")
+            else:
+                new_endstop = self.z_position_endstop - self._last_z_position
+                self.widgets["zoffset"].set_text(f"{new_endstop:.3f}")
+            return
+        self.widgets["offset_name"].set_text(_("Probe Offset") + ": ")
+        self.widgets["zoffset_saved"].set_text(f"{self.z_offset:.3f}")
+        if self._last_z_position is None:
+            self.widgets["zoffset"].set_text("?")
+        else:
+            self.widgets["zoffset"].set_text(
+                f"{abs(self._last_z_position - self.z_offset):.3f}"
+            )
 
     def change_distance(self, widget, distance):
         logging.info(f"### Distance {distance}")

@@ -1174,3 +1174,15 @@ msgstr ""
 
 msgid "Platform Z height calibration"
 msgstr ""
+
+msgid "Lower Platform (Z+)"
+msgstr ""
+
+msgid "Raise Platform (Z-)"
+msgstr ""
+
+msgid "Switch to Tool 1"
+msgstr ""
+
+msgid "Switch to Tool 2"
+msgstr ""

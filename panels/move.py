@@ -33,8 +33,8 @@ class Panel(ScreenPanel):
             "x-": self._gtk.Button("arrow-left", "X-", "color1"),
             "y+": self._gtk.Button("arrow-up", "Y+", "color2"),
             "y-": self._gtk.Button("arrow-down", "Y-", "color2"),
-            "z+": self._gtk.Button("z-farther", "Z+", "color3"),
-            "z-": self._gtk.Button("z-closer", "Z-", "color3"),
+            "z+": self._gtk.Button("z-farther", _("Lower Platform (Z+)"), "color3"),
+            "z-": self._gtk.Button("z-closer", _("Raise Platform (Z-)"), "color3"),
             "home": self._gtk.Button("home", _("Home"), "color4"),
             "motors_off": self._gtk.Button("motor-off", _("Disable Motors"), "color4"),
             "switch_toolhead": self._gtk.Button("toolchanger", "", "color4"),
@@ -239,14 +239,11 @@ class Panel(ScreenPanel):
             return
         current = self._printer.get_stat("toolhead", "extruder")
         if current and current.startswith("extruder"):
-            # UI label uses one-based numbering (T1/T2) while Klipper
-            # tool commands still use zero-based names (extruder/extruder1).
-            t_num = current[8:] or "0"
-            try:
-                display_num = str(int(t_num) + 1)
-            except ValueError:
-                display_num = t_num
-            self.buttons["switch_toolhead"].set_label(f"T{display_num}")
+            # Show the action that a tap will perform, not the active tool;
+            # this keeps the label aligned with the T0/T1 command below.
+            label = _("Switch to Tool 1") if current.startswith("extruder1") \
+                else _("Switch to Tool 2")
+            self.buttons["switch_toolhead"].set_label(label)
 
     def process_update(self, action, data):
         if action != "notify_status_update":

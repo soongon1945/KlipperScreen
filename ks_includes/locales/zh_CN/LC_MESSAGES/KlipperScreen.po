@@ -1208,3 +1208,15 @@ msgstr "Z探针与喷嘴偏移"
 
 msgid "Platform Z height calibration"
 msgstr "平台Z高度校准"
+
+msgid "Lower Platform (Z+)"
+msgstr "平台下降（Z+）"
+
+msgid "Raise Platform (Z-)"
+msgstr "平台抬升（Z-）"
+
+msgid "Switch to Tool 1"
+msgstr "切换1头"
+
+msgid "Switch to Tool 2"
+msgstr "切换2头"

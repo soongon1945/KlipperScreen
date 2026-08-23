@@ -306,6 +306,14 @@ class Panel(ScreenPanel):
     def _on_calibration_start_complete(self, response, method, params):
         if "error" in response:
             self.buttons_not_calibrating()
+        elif self._is_zmax_selected():
+            self.buttons_zmax_confirming()
+        else:
+            # The script returns only after Z_ENDSTOP_CALIBRATE or
+            # PROBE_CALIBRATE has registered TESTZ.  Enable manual controls
+            # here instead of depending solely on a later incremental
+            # manual_probe status update, which may not reach this panel.
+            self.buttons_calibrating()
 
     def _move_to_position(self, x, y):
         if not x or not y:

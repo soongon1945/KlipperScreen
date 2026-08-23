@@ -1199,3 +1199,12 @@ msgstr "0.8mm"
 
 msgid "Moonraker is not connected"
 msgstr "Moonraker 未连接"
+
+msgid "Platform and nozzle offset"
+msgstr "平台与喷嘴偏移"
+
+msgid "Z probe and nozzle offset"
+msgstr "Z探针与喷嘴偏移"
+
+msgid "Platform Z height calibration"
+msgstr "平台Z高度校准"

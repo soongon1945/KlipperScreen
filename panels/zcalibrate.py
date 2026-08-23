@@ -122,7 +122,7 @@ class Panel(ScreenPanel):
         renderer_text = Gtk.CellRendererText()
         renderer_text.set_property("ellipsize", Pango.EllipsizeMode.END)
         self.dropdown.pack_start(renderer_text, True)
-        self.dropdown.add_attribute(renderer_text, "text", 0)
+        self.dropdown.add_attribute(renderer_text, "text", 1)
         self.dropdown.set_active(0)
         active_iter = self.dropdown.get_active_iter()
         if active_iter is not None:
@@ -194,38 +194,55 @@ class Panel(ScreenPanel):
         logging.debug(f"Selected {selected}")
 
     def set_commands(self):
-        commands = Gtk.ListStore(str)
+        # Keep the executable command separate from its translated display
+        # label so localization cannot change calibration behavior.
+        commands = Gtk.ListStore(str, str)
 
         if self._printer.config_section_exists("stepper_z") \
                 and not self._printer.get_config_section("stepper_z")['endstop_pin'].startswith("probe"):
             if "Z_ENDSTOP_CALIBRATE" in self._printer.available_commands:
-                commands.append({"Z_ENDSTOP_CALIBRATE"})
+                commands.append((
+                    "Z_ENDSTOP_CALIBRATE",
+                    _("Platform and nozzle offset"),
+                ))
         probe_config = self._printer.get_config_section("probe")
         # A physical Z endstop does not make an independent leveling probe's
         # nozzle offset optional.  Expose its calibration on mixed machines
         # such as K400 instead of limiting it to probe:z_virtual_endstop.
         if probe_config and "PROBE_CALIBRATE" in self._printer.available_commands:
-            commands.append({"PROBE_CALIBRATE"})
+            commands.append((
+                "PROBE_CALIBRATE",
+                _("Z probe and nozzle offset"),
+            ))
         if "zmax_pin" in probe_config.keys() and "ZMAX_PROBE_CALIBRATE" in self._printer.available_commands:
-            commands.append({"ZMAX_PROBE_CALIBRATE PROBE_SPEED=10 SAVE=1"})
+            commands.append((
+                "ZMAX_PROBE_CALIBRATE PROBE_SPEED=10 SAVE=1",
+                _("Platform Z height calibration"),
+            ))
         if self._printer.config_section_exists("stepper_z") \
                 and self._printer.get_config_section("stepper_z")['endstop_pin'].startswith("probe"):
             if "Z_ENDSTOP_CALIBRATE" in self._printer.available_commands:
-                commands.append({"Z_ENDSTOP_CALIBRATE"})
+                commands.append((
+                    "Z_ENDSTOP_CALIBRATE",
+                    _("Platform and nozzle offset"),
+                ))
             if "BED_MESH_CALIBRATE" in self._printer.available_commands:
-                commands.append({"BED_MESH_CALIBRATE METHOD=manual"})
+                command = "BED_MESH_CALIBRATE METHOD=manual"
+                commands.append((command, command))
             if "DELTA_CALIBRATE" in self._printer.available_commands:
-                commands.append({"DELTA_CALIBRATE"})
-                commands.append({"DELTA_CALIBRATE METHOD=manual"})
+                commands.append(("DELTA_CALIBRATE", "DELTA_CALIBRATE"))
+                command = "DELTA_CALIBRATE METHOD=manual"
+                commands.append((command, command))
             if "AXIS_TWIST_COMPENSATION_CALIBRATE" in self._printer.available_commands:
-                commands.append({"AXIS_TWIST_COMPENSATION_CALIBRATE"})
+                command = "AXIS_TWIST_COMPENSATION_CALIBRATE"
+                commands.append((command, command))
 
         # Custom commands
         if self.ks_printer_cfg is not None:
             if custom_config := self.ks_printer_cfg.get("zcalibrate_custom_commands", None):
                 custom_commands = [str(i.strip()) for i in custom_config.split(",")]
                 for command in custom_commands:
-                    commands.append({f"{command}"})
+                    commands.append((command, command))
 
         logging.info(f"Available commands for calibration: {[row[0] for row in commands]}")
         return commands

@@ -1165,3 +1165,12 @@ msgstr ""
 
 msgid "The filament is used up"
 msgstr ""
+
+msgid "Platform and nozzle offset"
+msgstr ""
+
+msgid "Z probe and nozzle offset"
+msgstr ""
+
+msgid "Platform Z height calibration"
+msgstr ""

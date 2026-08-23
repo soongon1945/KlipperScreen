@@ -198,12 +198,15 @@ class Panel(ScreenPanel):
             if "Z_ENDSTOP_CALIBRATE" in self._printer.available_commands:
                 commands.append({"Z_ENDSTOP_CALIBRATE"})
         probe_config = self._printer.get_config_section("probe")
+        # A physical Z endstop does not make an independent leveling probe's
+        # nozzle offset optional.  Expose its calibration on mixed machines
+        # such as K400 instead of limiting it to probe:z_virtual_endstop.
+        if probe_config and "PROBE_CALIBRATE" in self._printer.available_commands:
+            commands.append({"PROBE_CALIBRATE"})
         if "zmax_pin" in probe_config.keys() and "ZMAX_PROBE_CALIBRATE" in self._printer.available_commands:
             commands.append({"ZMAX_PROBE_CALIBRATE PROBE_SPEED=10 SAVE=1"})
         if self._printer.config_section_exists("stepper_z") \
                 and self._printer.get_config_section("stepper_z")['endstop_pin'].startswith("probe"):
-            if "PROBE_CALIBRATE" in self._printer.available_commands:
-                commands.append({"PROBE_CALIBRATE"})
             if "Z_ENDSTOP_CALIBRATE" in self._printer.available_commands:
                 commands.append({"Z_ENDSTOP_CALIBRATE"})
             if "BED_MESH_CALIBRATE" in self._printer.available_commands:
@@ -513,6 +516,16 @@ class Panel(ScreenPanel):
             )
         else:
             self._screen._ws.api.gcode_script("ACCEPT")
+            if (
+                self._selected_command is not None
+                and self._selected_command.startswith("PROBE_CALIBRATE")
+            ):
+                # Saved meshes contain probe results calculated with the old
+                # z_offset.  They must be regenerated after SAVE_CONFIG reloads
+                # the new value or first-layer height will use a stale baseline.
+                self._screen.show_popup_message(
+                    _("Save and restart, then recalibrate the bed mesh")
+                )
         self._waiting_for_zmax_confirm = False
 
     def abort(self, widget):

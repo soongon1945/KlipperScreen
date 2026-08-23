@@ -527,9 +527,25 @@ class Panel(ScreenPanel):
             if device == "endstop":
                 self._screen._ws.api.gcode_script("Z_OFFSET_APPLY_ENDSTOP")
             if device == "offset":
-                if "E_OFFSET_APPLY_PROBE" in self._printer.available_commands:
+                use_probe_endstop = True
+                if "stepper_z" in self._printer.get_config_section_list():
+                    endstop_pin = self._printer.get_config_section(
+                        "stepper_z"
+                    ).get("endstop_pin", "")
+                    use_probe_endstop = endstop_pin.startswith("probe")
+                # Saving nozzle geometry must update the Z reference that the
+                # machine actually homes against.  K400 has an independent
+                # probe but uses a physical Z endstop, so command availability
+                # alone cannot safely select E_OFFSET_APPLY_PROBE.
+                if (
+                    use_probe_endstop
+                    and "E_OFFSET_APPLY_PROBE" in self._printer.available_commands
+                ):
                     self._screen._ws.api.gcode_script("E_OFFSET_APPLY_PROBE")
-                elif "E_OFFSET_APPLY_ENDSTOP" in self._printer.available_commands:
+                elif (
+                    not use_probe_endstop
+                    and "E_OFFSET_APPLY_ENDSTOP" in self._printer.available_commands
+                ):
                     self._screen._ws.api.gcode_script("E_OFFSET_APPLY_ENDSTOP")
                 else:
                     self._screen.show_popup_message(

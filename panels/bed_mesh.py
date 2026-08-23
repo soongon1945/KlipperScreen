@@ -265,24 +265,29 @@ class Panel(ScreenPanel):
         self._screen.show_popup_message(_("Calibrating"), level=1)
         #if self._printer.get_stat("toolhead", "homed_axes") != "xyz":
         #    self._screen._ws.api.gcode_script("G28")
-        self._screen._ws.api.gcode_script("G28")
+        # Keep preparation and probing in one script so an earlier homing,
+        # heating, or leveling error prevents later calibration commands.
+        script = ["G28"]
         self._screen.show_popup_message(_("Heating. Calibration will begin when the temperature reaches"), level=1)
-        self._screen._ws.api.gcode_script("M104 T0 S140")
-        self._screen._ws.api.gcode_script("M190 S65")
+        script.append("M104 T0 S140")
+        script.append("M190 S65")
         if self._printer.config_section_exists("stepper_z") \
                 and self._printer.get_config_section("stepper_z")['endstop_pin'].startswith("probe"):
-            self._screen._ws.api.gcode_script("PROBE_ON")
-        self._screen._ws.api.gcode_script("M109 T0 S140")
+            script.append("PROBE_ON")
+        script.append("M109 T0 S140")
 
         if "Z_TILT_ADJUST" in self._printer.available_commands and not bool(
             self._printer.get_stat("z_tilt", "applied")
         ):
-            self._screen._ws.api.gcode_script("Z_TILT_ADJUST")
+            script.append("Z_TILT_ADJUST")
         if "QUAD_GANTRY_LEVEL" in self._printer.available_commands and not bool(
             self._printer.get_stat("quad_gantry_level", "applied")
         ):
-            self._screen._ws.api.gcode_script("QUAD_GANTRY_LEVEL")
-        self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CALIBRATE"})
+            script.append("QUAD_GANTRY_LEVEL")
+        script.append("BED_MESH_CALIBRATE")
+        self._screen._send_action(
+            widget, "printer.gcode.script", {"script": "\n".join(script)}
+        )
 
     def send_clear_mesh(self, widget):
         self._screen._send_action(widget, "printer.gcode.script", {"script": "BED_MESH_CLEAR"})

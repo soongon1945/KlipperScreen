@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "dd1527f3dc62562095837b2f51931f15cfdfa629",
-  "generatedAt": "2026-08-02T09:06:12.855Z",
+  "gitCommitHash": "07189ffc40617a1118b0679c280e83336659d19d",
+  "generatedAt": "2026-08-23T10:20:13.077Z",
   "files": {
     ".github/dependabot.yml": {
       "filePath": ".github/dependabot.yml",
@@ -135,12 +135,12 @@
     },
     "config/main_menu.conf": {
       "filePath": "config/main_menu.conf",
-      "contentHash": "f6d083db9fabf91c9db06142ca77ab34f8d62cd832b690c8188fac1461db5393",
+      "contentHash": "fc10f3bd52e6c19c499d0286c2750bef91a2dc30ff17ecee7392bde64fe8611a",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 160,
+      "totalLines": 161,
       "hasStructuralAnalysis": false
     },
     "config/move_menu.conf": {
@@ -155,12 +155,12 @@
     },
     "config/print_menu.conf": {
       "filePath": "config/print_menu.conf",
-      "contentHash": "fc85403695f42e93816d9e9daae5bbb40ff307127b636894857df7e24a6477da",
+      "contentHash": "8d6fe67b8af731283699a8b33b5d88370d9d0fc67b417b5b22e7becf2f1f9676",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 103,
+      "totalLines": 109,
       "hasStructuralAnalysis": false
     },
     "config/splash_menu.conf": {
@@ -565,7 +565,7 @@
     },
     "ks_includes/config.py": {
       "filePath": "ks_includes/config.py",
-      "contentHash": "acf6400ba4a6e6b8169a173bfe13ccfdbba46692f346f044157d238bced68216",
+      "contentHash": "850f79dece585adc3f941c567ca0db4821bffe3b363f0606a9a42de467594bdf",
       "functions": [],
       "classes": [
         {
@@ -612,7 +612,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 878
+          "lineCount": 898
         }
       ],
       "imports": [
@@ -687,7 +687,7 @@
         "ConfigError",
         "KlipperScreenConfig"
       ],
-      "totalLines": 912,
+      "totalLines": 932,
       "hasStructuralAnalysis": true
     },
     "ks_includes/emptyCursor.xbm": {
@@ -919,7 +919,7 @@
     },
     "ks_includes/KlippyGtk.py": {
       "filePath": "ks_includes/KlippyGtk.py",
-      "contentHash": "f57d04b1b1b5ff7db24ce37b9f1b3b2f8b73542d00e2371ba61b5b813b873245",
+      "contentHash": "d81ac710776e02d59691bbb1bc00632a5127d9bc3cd7f10b0b424ef57b1a3919",
       "functions": [
         {
           "name": "find_widget",
@@ -1574,12 +1574,12 @@
     },
     "ks_includes/locales/KlipperScreen.pot": {
       "filePath": "ks_includes/locales/KlipperScreen.pot",
-      "contentHash": "4a7043ae25ddca4baaf9ebcdaaaa287f9326b3efa89f175881e6c7a151eb4f14",
+      "contentHash": "0f8c50176885f6f6281555a07a3ab2804a777cd0ffa5c2044cb69d2726e5125d",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1168,
+      "totalLines": 1198,
       "hasStructuralAnalysis": false
     },
     "ks_includes/locales/ko/LC_MESSAGES/KlipperScreen.mo": {
@@ -2094,22 +2094,22 @@
     },
     "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo": {
       "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
-      "contentHash": "edfacdb5d605a40c8b03390ef67e3705ece9e55a088ad558f6803aa699fdcb12",
+      "contentHash": "8706e8634b73dc7f9b949231f1abeacb451b39f1b7fcb169b5273a762f732662",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 37,
+      "totalLines": 41,
       "hasStructuralAnalysis": false
     },
     "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po": {
       "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
-      "contentHash": "2470f5b41ffa3db9f7e60b7b75af2e8581f5b2f6fb8622ee94683c7249820f02",
+      "contentHash": "d8a785af221794c759f67fc094e5eedbf8089aa9a83e4db6a2fdb66be2c0af86",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1163,
+      "totalLines": 1232,
       "hasStructuralAnalysis": false
     },
     "ks_includes/locales/zh_TW/LC_MESSAGES/KlipperScreen.mo": {
@@ -2294,7 +2294,7 @@
     },
     "ks_includes/printer.py": {
       "filePath": "ks_includes/printer.py",
-      "contentHash": "a92e06cb0b64d2320528f8b8ad33299135fcda81206a09a283703a705a823947",
+      "contentHash": "ce1a8a7a56844ae1fe2e09dabd28713037999518bbbca8497aaa474dd1743a20",
       "functions": [],
       "classes": [
         {
@@ -2349,7 +2349,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 427
+          "lineCount": 430
         }
       ],
       "imports": [
@@ -2375,7 +2375,7 @@
       "exports": [
         "Printer"
       ],
-      "totalLines": 436,
+      "totalLines": 439,
       "hasStructuralAnalysis": true
     },
     "ks_includes/screen_panel.py": {
@@ -2452,7 +2452,7 @@
     },
     "ks_includes/sdbus_nm.py": {
       "filePath": "ks_includes/sdbus_nm.py",
-      "contentHash": "6c99adcd70e261d81ab67a420bbd3da3e8c5a4c00c5220876c19e83c9a5bf821",
+      "contentHash": "50e276a2e2ef0111dd4f04307a04f31a27c4a927614d2af29ed211ab84f94d44",
       "functions": [
         {
           "name": "get_encryption",
@@ -2506,7 +2506,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 351
+          "lineCount": 369
         }
       ],
       "imports": [
@@ -2556,7 +2556,7 @@
         "WifiChannels",
         "SdbusNm"
       ],
-      "totalLines": 439,
+      "totalLines": 457,
       "hasStructuralAnalysis": true
     },
     "ks_includes/spoolman_api.py": {
@@ -3234,7 +3234,7 @@
     },
     "panels/adjusting_offset.py": {
       "filePath": "panels/adjusting_offset.py",
-      "contentHash": "338c2d743399181f46838391d200f2fdec18a70d92c9071103269175dd2740d4",
+      "contentHash": "8b077be4327a50b812003377e3c36fd67311157d955d397ae2a0bcf4eb7e70f0",
       "functions": [],
       "classes": [
         {
@@ -3251,7 +3251,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 193
+          "lineCount": 196
         }
       ],
       "imports": [
@@ -3307,12 +3307,12 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 209,
+      "totalLines": 212,
       "hasStructuralAnalysis": true
     },
     "panels/base_panel.py": {
       "filePath": "panels/base_panel.py",
-      "contentHash": "d90fbd09b214fbcd9c251a1e13a4b9d26de4a629f1a933f12f7551a8459cf162",
+      "contentHash": "7ca80be95f7f379cec9323b3947bd81c2d1fbc1a7a7317991c9b6d764ebd377c",
       "functions": [],
       "classes": [
         {
@@ -3365,7 +3365,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 809
+          "lineCount": 810
         }
       ],
       "imports": [
@@ -3444,7 +3444,7 @@
       "exports": [
         "BasePanel"
       ],
-      "totalLines": 837,
+      "totalLines": 838,
       "hasStructuralAnalysis": true
     },
     "panels/bed_level.py": {
@@ -3543,7 +3543,7 @@
     },
     "panels/bed_mesh.py": {
       "filePath": "panels/bed_mesh.py",
-      "contentHash": "6de7e673bf97b4b966925ab3b90595bef853f5d2a4c1473bff200b80d2ad956a",
+      "contentHash": "d9b2324fe45786ccda80dbf04ae7c87252221902abcd61d8b6ad9bdbb90c17e6",
       "functions": [],
       "classes": [
         {
@@ -3572,7 +3572,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 286
+          "lineCount": 306
         }
       ],
       "imports": [
@@ -3623,7 +3623,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 300,
+      "totalLines": 320,
       "hasStructuralAnalysis": true
     },
     "panels/camera.py": {
@@ -3861,7 +3861,7 @@
     },
     "panels/extrude.py": {
       "filePath": "panels/extrude.py",
-      "contentHash": "d1f6ea97d80c1296363027e346a6869f674a7c3a964d4884b876c8ab4b2dd462",
+      "contentHash": "9b177adf34636e693802b420a467d1170d53d6ef08501be863f2150bac9b1978",
       "functions": [],
       "classes": [
         {
@@ -3882,7 +3882,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 377
+          "lineCount": 388
         }
       ],
       "imports": [
@@ -3939,12 +3939,12 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 392,
+      "totalLines": 403,
       "hasStructuralAnalysis": true
     },
     "panels/fan.py": {
       "filePath": "panels/fan.py",
-      "contentHash": "8a3be8430020b76d0e6fb5d815ab6ffc6aaed9caa1867ccd7f8ddf29a7d4f31d",
+      "contentHash": "bfbe76de6c18403a8b9ccad73b191b4f3766a9d1ab3dc4b756b4a0c63ae60018",
       "functions": [],
       "classes": [
         {
@@ -3960,7 +3960,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 128
+          "lineCount": 166
         }
       ],
       "imports": [
@@ -3968,6 +3968,12 @@
           "source": "logging",
           "specifiers": [
             "logging"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
           ]
         },
         {
@@ -3994,12 +4000,12 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 141,
+      "totalLines": 180,
       "hasStructuralAnalysis": true
     },
     "panels/fine_tune.py": {
       "filePath": "panels/fine_tune.py",
-      "contentHash": "73e93a7e99f6e7bbf0cc65acd7fe1f796b7f492e5966e1d3de2a73edbfda83d5",
+      "contentHash": "a3eef77c5efa37951a60a43f0baf3d3988398d966fd81ee1de184ac6831e4d93",
       "functions": [],
       "classes": [
         {
@@ -4300,7 +4306,7 @@
     },
     "panels/job_status.py": {
       "filePath": "panels/job_status.py",
-      "contentHash": "8dd2669b6490d6bdc0f466657fdff572abda7080a9cf97758cc33f9039f83621",
+      "contentHash": "ad4453048440f41f48d52ba75d23fff6c952a19326b7583aaa9161f1add48d9d",
       "functions": [],
       "classes": [
         {
@@ -4329,6 +4335,7 @@
             "enable_button",
             "disable_button",
             "new_print",
+            "get_heater_display_name",
             "process_update",
             "update_flow",
             "update_time_left",
@@ -4336,6 +4343,7 @@
             "update_progress",
             "set_state",
             "_add_timeout",
+            "localize_display_message",
             "show_buttons_for_state",
             "_supports_eoffset",
             "show_file_thumbnail",
@@ -4351,7 +4359,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 1069
+          "lineCount": 1190
         }
       ],
       "imports": [
@@ -4365,6 +4373,12 @@
           "source": "os",
           "specifiers": [
             "os"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
           ]
         },
         {
@@ -4417,7 +4431,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 1087,
+      "totalLines": 1209,
       "hasStructuralAnalysis": true
     },
     "panels/led.py": {
@@ -4580,7 +4594,7 @@
     },
     "panels/main_menu.py": {
       "filePath": "panels/main_menu.py",
-      "contentHash": "98842ad1fe907e3b00588916e3e06f5309d4983d4b67fa42869c6289653255e5",
+      "contentHash": "ee42117edc6b6a081297d86665557f92dc916270fae4199a722f2fe5735493f5",
       "functions": [],
       "classes": [
         {
@@ -4604,7 +4618,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 336
+          "lineCount": 342
         }
       ],
       "imports": [
@@ -4655,7 +4669,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 350,
+      "totalLines": 356,
       "hasStructuralAnalysis": true
     },
     "panels/menu.py": {
@@ -4797,7 +4811,7 @@
     },
     "panels/move.py": {
       "filePath": "panels/move.py",
-      "contentHash": "b29826d7394c0bd91dc9d30f123837d02ecdb578feb7a6714d726015cd1f270b",
+      "contentHash": "c3285ac35c0d0755cd233ff7180db1de476e397a2a4c6fce0fd556320d45eafd",
       "functions": [],
       "classes": [
         {
@@ -4809,13 +4823,14 @@
             "set_toolhead_label",
             "process_update",
             "change_distance",
+            "limit_z_distance",
             "move",
             "home",
             "switch_toolhead"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 297
+          "lineCount": 343
         }
       ],
       "imports": [
@@ -4859,12 +4874,12 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 310,
+      "totalLines": 357,
       "hasStructuralAnalysis": true
     },
     "panels/network.py": {
       "filePath": "panels/network.py",
-      "contentHash": "21438f67f7a22270a0a0652e1e4ebd9cea370e61a5aa4f6211acd9ea9a56ed54",
+      "contentHash": "67931f8fa113fdd9e66be41e2aed931d76da127a5cf2299c913137d77272cb06",
       "functions": [],
       "classes": [
         {
@@ -4897,7 +4912,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 572
+          "lineCount": 581
         }
       ],
       "imports": [
@@ -4955,7 +4970,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 588,
+      "totalLines": 597,
       "hasStructuralAnalysis": true
     },
     "panels/notifications.py": {
@@ -5018,7 +5033,7 @@
     },
     "panels/offset_control.py": {
       "filePath": "panels/offset_control.py",
-      "contentHash": "140cdb050018e9470d8c4fee623e29f004054b1f3f91f5cd837b7ae53be70e49",
+      "contentHash": "c0e774e4ee52f3f86dd52cb243647c4145b11def017f8cf0f698544d3ff406f4",
       "functions": [],
       "classes": [
         {
@@ -5034,13 +5049,14 @@
             "Z_offset_adjustment",
             "send_next_offset",
             "send_save_offset",
+            "activate",
             "send_remove_offset",
             "_record_current_offset",
             "change_bs_delta"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 367
+          "lineCount": 411
         }
       ],
       "imports": [
@@ -5078,7 +5094,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 379,
+      "totalLines": 423,
       "hasStructuralAnalysis": true
     },
     "panels/pins.py": {
@@ -5865,7 +5881,7 @@
     },
     "panels/temperature.py": {
       "filePath": "panels/temperature.py",
-      "contentHash": "ef40de82207359de6b903e96a4268d95352cc108ba033bb473fc08c5c2c5297d",
+      "contentHash": "340c08c7a7d649eb20f9f2f40fa960f5ecc6cbebf6ecd189b0df9153c4a97ada",
       "functions": [],
       "classes": [
         {
@@ -5906,7 +5922,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 617
+          "lineCount": 623
         }
       ],
       "imports": [
@@ -5963,7 +5979,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 633,
+      "totalLines": 639,
       "hasStructuralAnalysis": true
     },
     "panels/updater.py": {
@@ -6036,7 +6052,7 @@
     },
     "panels/zcalibrate.py": {
       "filePath": "panels/zcalibrate.py",
-      "contentHash": "aff1b31f65af30876b4c6bff776195e3a6f8a6503525d8d5156975858da85cb8",
+      "contentHash": "5fc9827bd3887207254301558cf624f22e1b916b6823ae96dbbfbfe0fa1d836c",
       "functions": [],
       "classes": [
         {
@@ -6051,6 +6067,7 @@
             "rebuild_commands",
             "_csv_to_array",
             "start_calibration",
+            "_on_calibration_start_complete",
             "_move_to_position",
             "_get_calibration_location",
             "_get_safe_z",
@@ -6058,15 +6075,23 @@
             "activate",
             "process_update",
             "update_position",
+            "_is_z_endstop_selected",
+            "_is_probe_selected",
+            "_update_offset_labels",
             "change_distance",
             "move",
+            "_is_zmax_selected",
             "accept",
+            "abort",
+            "_on_homing_complete",
+            "buttons_homing",
+            "buttons_zmax_confirming",
             "buttons_calibrating",
             "buttons_not_calibrating"
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 363
+          "lineCount": 646
         }
       ],
       "imports": [
@@ -6105,7 +6130,7 @@
       "exports": [
         "Panel"
       ],
-      "totalLines": 375,
+      "totalLines": 658,
       "hasStructuralAnalysis": true
     },
     "pyproject.toml": {
@@ -6130,7 +6155,7 @@
     },
     "screen.py": {
       "filePath": "screen.py",
-      "contentHash": "ac6275724f4388e378e7dc37b310209fcbab50a524d9520b83bdd31f035d43d2",
+      "contentHash": "80480b83c30aec2891bbfc4eb667abcb7f702fdf99011732b7dff01db874e8a5",
       "functions": [
         {
           "name": "main",
@@ -6209,9 +6234,12 @@
             "state_paused",
             "state_printing",
             "read_poweroff",
+            "clear_poweroff_state",
             "poweroff_warning",
             "power_ks",
+            "_poweroff_cancel_done",
             "_start_interrupted_print",
+            "_start_resumed_print",
             "_resume_interrupted",
             "state_ready",
             "state_startup",
@@ -6269,7 +6297,7 @@
           ],
           "properties": [],
           "exported": true,
-          "lineCount": 1696
+          "lineCount": 1817
         },
         {
           "name": "KlipperScreenApplication",
@@ -6492,7 +6520,7 @@
         "KlipperScreenApplication",
         "main"
       ],
-      "totalLines": 1815,
+      "totalLines": 1936,
       "hasStructuralAnalysis": true
     },
     "scripts/build_docs.sh": {
@@ -6638,13 +6666,13 @@
     },
     "scripts/KlipperScreen-start.sh": {
       "filePath": "scripts/KlipperScreen-start.sh",
-      "contentHash": "bd7910f42891c8458260404190c95229de3f28f519fcd7532a83f2f4e10e6a6c",
+      "contentHash": "fc038ed7e9e72186e3e52073afd5ceeca1ae5a49353376c634e760abdc9a4e12",
       "functions": [
         {
           "name": "start_x11",
           "params": [],
           "exported": false,
-          "lineCount": 4
+          "lineCount": 15
         },
         {
           "name": "start_cage",
@@ -6662,7 +6690,7 @@
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 84,
+      "totalLines": 98,
       "hasStructuralAnalysis": true
     },
     "scripts/KlipperScreen.desktop": {
@@ -6677,12 +6705,12 @@
     },
     "scripts/KlipperScreen.service": {
       "filePath": "scripts/KlipperScreen.service",
-      "contentHash": "fc1af66d7e8fa1008aa1198050da4e994dd29e401130d5e054d48cae301e47e6",
+      "contentHash": "3d5722f61f56723b36b39e4858f677430c09d375710a123eb6333b4d07f21e3c",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 37,
+      "totalLines": 49,
       "hasStructuralAnalysis": false
     },
     "scripts/sample-android-adb.sh": {
@@ -6757,12 +6785,12 @@
     },
     "styles/base.css": {
       "filePath": "styles/base.css",
-      "contentHash": "83feede321e9bdf539ac89ad344831bb987ec48ecfc955b15231ad2946f875ea",
+      "contentHash": "af882cd04a3b1f7b1d766a260a9135fbe43ac1db3d244668cccd012a7186588e",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 736,
+      "totalLines": 750,
       "hasStructuralAnalysis": false
     },
     "styles/colorized/style.conf": {

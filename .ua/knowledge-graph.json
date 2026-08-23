@@ -25,8 +25,8 @@
       "GitHub Actions"
     ],
     "description": "KlipperScreen 是面向 Klipper 的触摸屏 GUI，通过 Moonraker 连接打印机，并支持在一个界面中管理多台打印机。注意：本项目包含超过 100 个源文件；为加快分析，建议将范围限定到子目录。",
-    "analyzedAt": "2026-08-02T09:05:27.223Z",
-    "gitCommitHash": "dd1527f3dc62562095837b2f51931f15cfdfa629"
+    "analyzedAt": "2026-08-23T10:19:49.823686+00:00",
+    "gitCommitHash": "07189ffc40617a1118b0679c280e83336659d19d"
   },
   "nodes": [
     {
@@ -175,36 +175,6 @@
       "complexity": "complex"
     },
     {
-      "id": "file:panels/adjusting_offset.py",
-      "type": "file",
-      "name": "adjusting_offset.py",
-      "filePath": "panels/adjusting_offset.py",
-      "summary": "提供 IDEX 第二喷头 XYZ 偏移微调界面，并在 COPY 模式下限制会破坏同步关系的调整操作。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "class:panels/adjusting_offset.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/adjusting_offset.py",
-      "lineRange": [
-        15,
-        207
-      ],
-      "summary": "提供 IDEX 第二喷头 XYZ 偏移微调界面，并在 COPY 模式下限制会破坏同步关系的调整操作。该类封装面板布局、用户事件和状态更新。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "file:panels/camera.py",
       "type": "file",
       "name": "camera.py",
@@ -293,36 +263,6 @@
         "事件处理"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:panels/fan.py",
-      "type": "file",
-      "name": "fan.py",
-      "filePath": "panels/fan.py",
-      "summary": "枚举打印机风扇并提供速度调节控件，随 Moonraker 状态更新当前转速。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "class:panels/fan.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/fan.py",
-      "lineRange": [
-        13,
-        140
-      ],
-      "summary": "枚举打印机风扇并提供速度调节控件，随 Moonraker 状态更新当前转速。该类封装面板布局、用户事件和状态更新。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:panels/gcode_macros.py",
@@ -862,58 +802,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:ks_includes/config.py",
-      "type": "file",
-      "name": "config.py",
-      "filePath": "ks_includes/config.py",
-      "summary": "加载、包含、校验并合并 KlipperScreen 配置，构建菜单和预热项，同时负责语言安装及用户配置持久化。",
-      "tags": [
-        "configuration",
-        "menu-config",
-        "i18n",
-        "validation",
-        "persistence"
-      ],
-      "complexity": "complex",
-      "languageNotes": "配置层同时处理 INI 风格段落、Jinja 条件菜单和 gettext 语言环境。"
-    },
-    {
-      "id": "class:ks_includes/config.py:ConfigError",
-      "type": "class",
-      "name": "ConfigError",
-      "filePath": "ks_includes/config.py",
-      "lineRange": [
-        30,
-        31
-      ],
-      "summary": "表示配置解析或校验失败，使调用方能够区分用户配置错误与其他运行时异常。",
-      "tags": [
-        "configuration",
-        "exception",
-        "validation"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:ks_includes/config.py:KlipperScreenConfig",
-      "type": "class",
-      "name": "KlipperScreenConfig",
-      "filePath": "ks_includes/config.py",
-      "lineRange": [
-        34,
-        911
-      ],
-      "summary": "负责配置发现、include 合并、菜单与预热构建、语言环境安装、校验和用户选项保存。",
-      "tags": [
-        "configuration",
-        "parser",
-        "validation",
-        "menu-config",
-        "i18n"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:ks_includes/files.py",
       "type": "file",
       "name": "files.py",
@@ -977,39 +865,6 @@
         "ui-controller"
       ],
       "complexity": "moderate"
-    },
-    {
-      "id": "file:ks_includes/printer.py",
-      "type": "file",
-      "name": "printer.py",
-      "filePath": "ks_includes/printer.py",
-      "summary": "保存 Klipper 打印机配置与实时对象状态，并派生工具、加热器、风扇、传感器、电源设备及温度历史等 UI 所需视图。",
-      "tags": [
-        "printer-model",
-        "state-cache",
-        "temperature-store",
-        "device-discovery"
-      ],
-      "complexity": "complex",
-      "languageNotes": "该模型把 Moonraker 的增量 status update 合并为 GTK 面板可查询的本地状态。"
-    },
-    {
-      "id": "class:ks_includes/printer.py:Printer",
-      "type": "class",
-      "name": "Printer",
-      "filePath": "ks_includes/printer.py",
-      "lineRange": [
-        9,
-        435
-      ],
-      "summary": "打印机本地状态模型，合并配置与实时对象更新，并提供各类设备和温度历史查询。",
-      "tags": [
-        "printer-model",
-        "state-cache",
-        "device-discovery",
-        "temperature-store"
-      ],
-      "complexity": "complex"
     },
     {
       "id": "file:ks_includes/spoolman_api.py",
@@ -1172,161 +1027,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:screen.py",
-      "type": "file",
-      "name": "screen.py",
-      "filePath": "screen.py",
-      "summary": "KlipperScreen 运行入口与主窗口控制器，协调 GTK 面板、主题、Moonraker 连接、打印机状态、耗材切换和断电恢复流程。",
-      "tags": [
-        "entry-point",
-        "gtk3",
-        "application-controller",
-        "moonraker-client",
-        "panel-routing"
-      ],
-      "complexity": "complex",
-      "languageNotes": "采用 Gtk.ApplicationWindow 与 GLib 定时器驱动的事件式架构，动态导入 panel 模块并在主线程更新界面。"
-    },
-    {
-      "id": "class:screen.py:AppState",
-      "type": "class",
-      "name": "AppState",
-      "filePath": "screen.py",
-      "lineRange": [
-        47,
-        56
-      ],
-      "summary": "保存当前打印机名称、本地性、连接、初始化和重试计数等应用会话状态。",
-      "tags": [
-        "data-model",
-        "connection-state",
-        "dataclass"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:screen.py:KlipperScreen",
-      "type": "class",
-      "name": "KlipperScreen",
-      "filePath": "screen.py",
-      "lineRange": [
-        59,
-        1754
-      ],
-      "summary": "主 GTK 窗口与应用协调器，控制 panel 栈、样式、Moonraker 初始化、打印状态、耗材异常和恢复流程。",
-      "tags": [
-        "application-controller",
-        "gtk3",
-        "panel-routing",
-        "moonraker-client",
-        "state-machine"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:screen.py:KlipperScreenApplication",
-      "type": "class",
-      "name": "KlipperScreenApplication",
-      "filePath": "screen.py",
-      "lineRange": [
-        1757,
-        1769
-      ],
-      "summary": "Gtk.Application 生命周期包装器，在激活时创建主窗口并在销毁时退出应用。",
-      "tags": [
-        "gtk3",
-        "application-lifecycle",
-        "entry-point"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:screen.py:main",
-      "type": "function",
-      "name": "main",
-      "filePath": "screen.py",
-      "lineRange": [
-        1772,
-        1806
-      ],
-      "summary": "解析命令行参数、初始化日志与异常处理，然后创建并运行 KlipperScreenApplication。",
-      "tags": [
-        "entry-point",
-        "cli",
-        "logging",
-        "gtk3"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:ks_includes/KlippyGtk.py",
-      "type": "file",
-      "name": "KlippyGtk.py",
-      "filePath": "ks_includes/KlippyGtk.py",
-      "summary": "封装 KlipperScreen 的 GTK3 控件构造、主题图片加载、HTTP 图片缓存、对话框生命周期与触控光标管理，为各界面面板提供统一 UI 工厂。",
-      "tags": [
-        "gtk3",
-        "ui-factory",
-        "theme-management",
-        "dialog-management"
-      ],
-      "complexity": "complex",
-      "languageNotes": "使用 PyGObject 绑定构建 GTK3 触控界面，并通过回调接入 Moonraker 状态。"
-    },
-    {
-      "id": "function:ks_includes/KlippyGtk.py:find_widget",
-      "type": "function",
-      "name": "find_widget",
-      "filePath": "ks_includes/KlippyGtk.py",
-      "lineRange": [
-        18,
-        26
-      ],
-      "summary": "递归遍历 GTK 容器，返回首个匹配目标类型的子控件。",
-      "tags": [
-        "gtk3",
-        "utility",
-        "widget-search"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:ks_includes/KlippyGtk.py:format_label",
-      "type": "function",
-      "name": "format_label",
-      "filePath": "ks_includes/KlippyGtk.py",
-      "lineRange": [
-        29,
-        36
-      ],
-      "summary": "按给定行数对 GTK 标签文本进行分行和格式化，保持触控界面布局稳定。",
-      "tags": [
-        "gtk3",
-        "utility",
-        "label-formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "class:ks_includes/KlippyGtk.py:KlippyGtk",
-      "type": "class",
-      "name": "KlippyGtk",
-      "filePath": "ks_includes/KlippyGtk.py",
-      "lineRange": [
-        39,
-        380
-      ],
-      "summary": "集中提供 KlipperScreen 的 GTK3 控件、主题资源、异步图片和对话框管理能力。",
-      "tags": [
-        "gtk3",
-        "ui-factory",
-        "theme-management",
-        "dialog-management",
-        "class"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:ks_includes/widgets/autogrid.py",
       "type": "file",
       "name": "autogrid.py",
@@ -1423,40 +1123,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:panels/extrude.py",
-      "type": "file",
-      "name": "extrude.py",
-      "filePath": "panels/extrude.py",
-      "summary": "实现挤出控制面板，管理工具选择、挤出距离和速度、装卸料、最低温度保护以及断料传感器开关。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "extrusion-control",
-        "filament-management"
-      ],
-      "complexity": "complex",
-      "languageNotes": "使用 PyGObject 绑定构建 GTK3 触控界面，并通过回调接入 Moonraker 状态。"
-    },
-    {
-      "id": "class:panels/extrude.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/extrude.py",
-      "lineRange": [
-        15,
-        391
-      ],
-      "summary": "协调工具、温度保护、挤出/回抽和断料传感器操作的挤出面板。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "extrusion-control",
-        "filament-management",
-        "class"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:panels/gcodes.py",
       "type": "file",
       "name": "gcodes.py",
@@ -1503,40 +1169,6 @@
         "panel",
         "file-browser",
         "print-launcher",
-        "class"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:panels/job_status.py",
-      "type": "file",
-      "name": "job_status.py",
-      "filePath": "panels/job_status.py",
-      "summary": "实现打印作业状态主面板，聚合进度、温度、坐标、挤出与时间估算，并提供暂停、恢复、取消、重启和缩略图交互。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "print-monitoring",
-        "job-control"
-      ],
-      "complexity": "complex",
-      "languageNotes": "使用 PyGObject 绑定构建 GTK3 触控界面，并通过回调接入 Moonraker 状态。"
-    },
-    {
-      "id": "class:panels/job_status.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/job_status.py",
-      "lineRange": [
-        18,
-        1086
-      ],
-      "summary": "汇总打印状态并执行作业控制动作的主监控面板。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "print-monitoring",
-        "job-control",
         "class"
       ],
       "complexity": "complex"
@@ -1683,66 +1315,6 @@
       "complexity": "complex"
     },
     {
-      "id": "file:panels/bed_mesh.py",
-      "type": "file",
-      "name": "bed_mesh.py",
-      "filePath": "panels/bed_mesh.py",
-      "summary": "管理床网 profile 的加载、创建、删除和保存，并用 BedMap 展示测量结果。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:panels/bed_mesh.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/bed_mesh.py",
-      "lineRange": [
-        14,
-        299
-      ],
-      "summary": "管理床网 profile 的加载、创建、删除和保存，并用 BedMap 展示测量结果。该类封装面板布局、用户事件和状态更新。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:panels/fine_tune.py",
-      "type": "file",
-      "name": "fine_tune.py",
-      "filePath": "panels/fine_tune.py",
-      "summary": "提供打印中的 Z babystepping、速度倍率和挤出倍率快速微调。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "class:panels/fine_tune.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/fine_tune.py",
-      "lineRange": [
-        13,
-        204
-      ],
-      "summary": "提供打印中的 Z babystepping、速度倍率和挤出倍率快速微调。该类封装面板布局、用户事件和状态更新。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "file:panels/led.py",
       "type": "file",
       "name": "led.py",
@@ -1824,36 +1396,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:panels/move.py",
-      "type": "file",
-      "name": "move.py",
-      "filePath": "panels/move.py",
-      "summary": "提供轴向点动、归零、步距选择和 IDEX toolhead 切换控制，并同步位置状态。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:panels/move.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/move.py",
-      "lineRange": [
-        13,
-        309
-      ],
-      "summary": "提供轴向点动、归零、步距选择和 IDEX toolhead 切换控制，并同步位置状态。该类封装面板布局、用户事件和状态更新。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:ks_includes/widgets/heatergraph.py",
       "type": "file",
       "name": "heatergraph.py",
@@ -1920,40 +1462,6 @@
         "class"
       ],
       "complexity": "moderate"
-    },
-    {
-      "id": "file:panels/main_menu.py",
-      "type": "file",
-      "name": "main_menu.py",
-      "filePath": "panels/main_menu.py",
-      "summary": "扩展通用菜单面板，在主菜单旁集成温度设备、加热曲线、目标温度输入和 PID 校准操作。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "temperature-control",
-        "menu"
-      ],
-      "complexity": "complex",
-      "languageNotes": "使用 PyGObject 绑定构建 GTK3 触控界面，并通过回调接入 Moonraker 状态。"
-    },
-    {
-      "id": "class:panels/main_menu.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/main_menu.py",
-      "lineRange": [
-        14,
-        349
-      ],
-      "summary": "在配置菜单旁组合温度设备和加热曲线的主菜单面板。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "temperature-control",
-        "menu",
-        "class"
-      ],
-      "complexity": "complex"
     },
     {
       "id": "file:panels/menu.py",
@@ -2053,40 +1561,6 @@
         "panel",
         "spool-management",
         "numeric-input",
-        "class"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:panels/temperature.py",
-      "type": "file",
-      "name": "temperature.py",
-      "filePath": "panels/temperature.py",
-      "summary": "实现多加热设备温度面板，支持预热、增量调温、直接输入、曲线显示、设备选择和 PID 校准。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "temperature-control",
-        "preheat"
-      ],
-      "complexity": "complex",
-      "languageNotes": "使用 PyGObject 绑定构建 GTK3 触控界面，并通过回调接入 Moonraker 状态。"
-    },
-    {
-      "id": "class:panels/temperature.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/temperature.py",
-      "lineRange": [
-        16,
-        632
-      ],
-      "summary": "管理加热器选择、预热、调温和 PID 校准的温度面板。",
-      "tags": [
-        "gtk3",
-        "panel",
-        "temperature-control",
-        "preheat",
         "class"
       ],
       "complexity": "complex"
@@ -2204,37 +1678,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:panels/base_panel.py",
-      "type": "file",
-      "name": "base_panel.py",
-      "filePath": "panels/base_panel.py",
-      "summary": "实现应用全局外壳，管理标题栏、导航与快捷按钮、时间/IP、更新提示及 Spoolman 状态。",
-      "tags": [
-        "gtk3",
-        "全局布局",
-        "状态栏",
-        "导航"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:panels/base_panel.py:BasePanel",
-      "type": "class",
-      "name": "BasePanel",
-      "filePath": "panels/base_panel.py",
-      "lineRange": [
-        28,
-        836
-      ],
-      "summary": "承载全局标题栏、操作栏、状态信息和功能面板内容的应用外壳。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:panels/spoolman.py",
       "type": "file",
       "name": "spoolman.py",
@@ -2325,36 +1768,6 @@
         550
       ],
       "summary": "实现 Spoolman 线轴浏览、筛选、排序、详情和激活操作的 GTK 面板。",
-      "tags": [
-        "gtk3",
-        "面板组件",
-        "事件处理"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:panels/zcalibrate.py",
-      "type": "file",
-      "name": "zcalibrate.py",
-      "filePath": "panels/zcalibrate.py",
-      "summary": "组织探针或手动 Z 校准流程，计算安全位置、移动喷头并控制接受/取消状态。",
-      "tags": [
-        "gtk3",
-        "触屏面板",
-        "moonraker"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:panels/zcalibrate.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/zcalibrate.py",
-      "lineRange": [
-        12,
-        374
-      ],
-      "summary": "组织探针或手动 Z 校准流程，计算安全位置、移动喷头并控制接受/取消状态。该类封装面板布局、用户事件和状态更新。",
       "tags": [
         "gtk3",
         "面板组件",
@@ -3490,40 +2903,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:scripts/KlipperScreen-start.sh",
-      "type": "file",
-      "name": "KlipperScreen-start.sh",
-      "filePath": "scripts/KlipperScreen-start.sh",
-      "summary": "根据 BACKEND 选择 X11、Cage 或 Weston 启动 KlipperScreen，并允许本地 launch_KlipperScreen.sh 覆盖默认流程。",
-      "tags": [
-        "launcher",
-        "shell",
-        "x11",
-        "wayland",
-        "kiosk"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:scripts/KlipperScreen-start.sh:start_weston",
-      "type": "function",
-      "name": "start_weston",
-      "filePath": "scripts/KlipperScreen-start.sh",
-      "lineRange": [
-        24,
-        65
-      ],
-      "summary": "准备 XDG runtime 与 Wayland socket，启动 Weston kiosk compositor、等待就绪并在退出时清理进程。",
-      "tags": [
-        "launcher",
-        "weston",
-        "wayland",
-        "kiosk",
-        "process-lifecycle"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:scripts/Uninstall.sh",
       "type": "file",
       "name": "Uninstall.sh",
@@ -3692,21 +3071,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:config/main_menu.conf",
-      "type": "file",
-      "name": "main_menu.conf",
-      "filePath": "config/main_menu.conf",
-      "summary": "定义主菜单及更多子菜单，通过 Jinja 条件按打印机能力显示移动、温控、挤出、调平、offset 等 panel。",
-      "tags": [
-        "menu-config",
-        "jinja-template",
-        "panel-routing",
-        "capability-detection"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "菜单项使用 Jinja 表达式按 Moonraker 和 printer 状态动态启用。"
-    },
-    {
       "id": "file:config/move_menu.conf",
       "type": "file",
       "name": "move_menu.conf",
@@ -3719,20 +3083,6 @@
         "motion-control"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:config/print_menu.conf",
-      "type": "file",
-      "name": "print_menu.conf",
-      "filePath": "config/print_menu.conf",
-      "summary": "定义打印过程菜单，提供温度、风扇、移动、挤出、电源、宏、摄像头、网络和设置等 panel 入口。",
-      "tags": [
-        "menu-config",
-        "printing",
-        "panel-routing",
-        "jinja-template"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:config/splash_menu.conf",
@@ -4286,19 +3636,6 @@
       "complexity": "complex"
     },
     {
-      "id": "file:ks_includes/locales/KlipperScreen.pot",
-      "type": "file",
-      "name": "KlipperScreen.pot",
-      "filePath": "ks_includes/locales/KlipperScreen.pot",
-      "summary": "作为 gettext 消息模板汇总界面源字符串，供各语言 PO 目录同步翻译。",
-      "tags": [
-        "i18n",
-        "gettext",
-        "翻译模板"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:ks_includes/locales/ko/LC_MESSAGES/KlipperScreen.mo",
       "type": "file",
       "name": "KlipperScreen.mo",
@@ -4700,36 +4037,6 @@
       "languageNotes": "采用 GNU gettext 的 PO 文本格式，翻译条目通过 msgid/msgstr 维护。"
     },
     {
-      "id": "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
-      "type": "file",
-      "name": "KlipperScreen.mo",
-      "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
-      "summary": "简体中文的已编译 gettext 二进制消息目录，供 KlipperScreen 运行时直接加载本地化字符串。",
-      "tags": [
-        "i18n",
-        "gettext",
-        "translation-binary",
-        "locale-zh-cn"
-      ],
-      "complexity": "simple",
-      "languageNotes": "MO 是由对应 PO 文件生成的二进制目录；结构提取不会把其中字节误解为源代码符号。"
-    },
-    {
-      "id": "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
-      "type": "file",
-      "name": "KlipperScreen.po",
-      "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
-      "summary": "简体中文的 gettext 源消息目录，保存界面 msgid、翻译文本和目录元数据。",
-      "tags": [
-        "i18n",
-        "gettext",
-        "translation-source",
-        "locale-zh-cn"
-      ],
-      "complexity": "moderate",
-      "languageNotes": "PO 是可编辑的 gettext 文本格式，由翻译更新脚本合并模板后再编译为 MO。"
-    },
-    {
       "id": "file:ks_includes/locales/zh_TW/LC_MESSAGES/KlipperScreen.mo",
       "type": "file",
       "name": "KlipperScreen.mo",
@@ -4790,75 +4097,6 @@
         "cairo"
       ],
       "complexity": "moderate"
-    },
-    {
-      "id": "file:ks_includes/sdbus_nm.py",
-      "type": "file",
-      "name": "sdbus_nm.py",
-      "filePath": "ks_includes/sdbus_nm.py",
-      "summary": "通过 sdbus-networkmanager 访问 NetworkManager，完成接口发现、Wi-Fi 扫描、连接配置、认证、断开与状态监控。",
-      "tags": [
-        "networkmanager",
-        "dbus",
-        "wifi",
-        "network-backend"
-      ],
-      "complexity": "complex",
-      "languageNotes": "以同步 D-Bus 对象包装 NetworkManager，并把频率、安全标志和连接状态规范化为 UI 需要的数据。"
-    },
-    {
-      "id": "class:ks_includes/sdbus_nm.py:SdbusNm",
-      "type": "class",
-      "name": "SdbusNm",
-      "filePath": "ks_includes/sdbus_nm.py",
-      "lineRange": [
-        88,
-        438
-      ],
-      "summary": "NetworkManager D-Bus 门面，提供接口、热点、已知网络、认证配置、连接切换和状态监控操作。",
-      "tags": [
-        "networkmanager",
-        "dbus",
-        "wifi",
-        "network-backend"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:ks_includes/sdbus_nm.py:get_encryption",
-      "type": "function",
-      "name": "get_encryption",
-      "filePath": "ks_includes/sdbus_nm.py",
-      "lineRange": [
-        39,
-        64
-      ],
-      "summary": "将 NetworkManager 安全能力位掩码归并为 Open、WEP、AES、WPA、SAE、OWE 等可读标签。",
-      "tags": [
-        "networkmanager",
-        "wifi-security",
-        "bitmask",
-        "utility"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:ks_includes/sdbus_nm.py:WifiChannels",
-      "type": "function",
-      "name": "WifiChannels",
-      "filePath": "ks_includes/sdbus_nm.py",
-      "lineRange": [
-        67,
-        85
-      ],
-      "summary": "把 Wi-Fi 中心频率转换为 2.4、3、5 或 6 GHz 频段及对应信道号，并处理无效输入。",
-      "tags": [
-        "wifi",
-        "channel-mapping",
-        "frequency",
-        "utility"
-      ],
-      "complexity": "simple"
     },
     {
       "id": "file:ks_includes/widgets/objectmap.py",
@@ -4938,73 +4176,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:panels/network.py",
-      "type": "file",
-      "name": "network.py",
-      "filePath": "panels/network.py",
-      "summary": "实现网络设置面板，展示有线与 Wi-Fi 接口、IP 和信号，支持扫描、添加、连接、删除网络及开关无线。",
-      "tags": [
-        "gtk-panel",
-        "networkmanager",
-        "wifi",
-        "network-settings"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "class:panels/network.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/network.py",
-      "lineRange": [
-        16,
-        587
-      ],
-      "summary": "网络设置 panel，借助 SdbusNm 管理接口选择、IP、Wi-Fi 扫描、凭据、连接与删除确认。",
-      "tags": [
-        "gtk-panel",
-        "networkmanager",
-        "wifi",
-        "network-settings"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:panels/offset_control.py",
-      "type": "file",
-      "name": "offset_control.py",
-      "filePath": "panels/offset_control.py",
-      "summary": "实现双喷头 XYZ offset 校准面板，按蛇形顺序走完 4×4 测点、记录订阅状态中的偏移并保存或清除结果。",
-      "tags": [
-        "gtk-panel",
-        "offset-calibration",
-        "idex",
-        "gcode",
-        "safety-check"
-      ],
-      "complexity": "complex",
-      "languageNotes": "校准点在启动加热前按打印机轴限位校验，并以订阅到的状态作为测量记录来源。"
-    },
-    {
-      "id": "class:panels/offset_control.py:Panel",
-      "type": "class",
-      "name": "Panel",
-      "filePath": "panels/offset_control.py",
-      "lineRange": [
-        12,
-        378
-      ],
-      "summary": "双喷头 offset 校准 panel，按安全校验后的 16 点路径采集 XYZ 偏移并发送保存、清除与步进命令。",
-      "tags": [
-        "gtk-panel",
-        "offset-calibration",
-        "idex",
-        "gcode",
-        "safety-check"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:scripts/KlipperScreen.desktop",
       "type": "file",
       "name": "KlipperScreen.desktop",
@@ -5015,20 +4186,6 @@
         "launcher",
         "gtk3",
         "deployment"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:scripts/KlipperScreen.service",
-      "type": "file",
-      "name": "KlipperScreen.service",
-      "filePath": "scripts/KlipperScreen.service",
-      "summary": "定义 KlipperScreen systemd service，在专用虚拟终端上等待 D-Bus、logind、Plymouth 和 Moonraker 后启动图形后端。",
-      "tags": [
-        "systemd",
-        "service",
-        "deployment",
-        "virtual-terminal"
       ],
       "complexity": "simple"
     },
@@ -5045,21 +4202,6 @@
         "gtk-ui"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:styles/base.css",
-      "type": "file",
-      "name": "base.css",
-      "filePath": "styles/base.css",
-      "summary": "提供 KlipperScreen 所有主题共享的 GTK3 CSS 基础，包括窗口、按钮、列表、状态、对话框和各 panel 的布局样式。",
-      "tags": [
-        "gtk3",
-        "css",
-        "base-theme",
-        "touchscreen-ui"
-      ],
-      "complexity": "complex",
-      "languageNotes": "GTK CSS 通过 widget name 与 style class 定制原生 GTK 控件，而非浏览器 DOM。"
     },
     {
       "id": "file:styles/colorized/style.conf",
@@ -5219,6 +4361,914 @@
       ],
       "complexity": "moderate",
       "languageNotes": "该文件使用 GTK CSS selector 与 style class，不是面向浏览器的网页样式表。"
+    },
+    {
+      "id": "file:panels/adjusting_offset.py",
+      "type": "file",
+      "name": "adjusting_offset.py",
+      "filePath": "panels/adjusting_offset.py",
+      "summary": "提供打印过程中调整 X、Y、Z 偏移的 GTK3 面板，通过 SET_GCODE_EOFFSET 实时应用所选步距，并在 copy mode 或 mirror mode 下禁用调节以避免错误操作。",
+      "tags": [
+        "gtk3-面板",
+        "偏移调节",
+        "gcode-控制",
+        "打印模式保护"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "采用 KlipperScreen 的动态 Panel 类约定，以 GTK signal callback 将界面操作映射为异步 G-code 请求。"
+    },
+    {
+      "id": "class:panels/adjusting_offset.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/adjusting_offset.py",
+      "lineRange": [
+        15,
+        210
+      ],
+      "summary": "构建多布局偏移调节界面，读取可配置的 babystepping 步距和持久化打印模式，并同步 gcode_move.offset_position 到 X、Y、Z 显示。",
+      "tags": [
+        "面板组件",
+        "babystepping",
+        "状态同步",
+        "事件处理"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:panels/fan.py",
+      "type": "file",
+      "name": "fan.py",
+      "filePath": "panels/fan.py",
+      "summary": "提供风扇监控与调速面板，区分可调风扇和只读风扇，并为设备生成去重、可配置的操作员可见名称。",
+      "tags": [
+        "gtk3-面板",
+        "风扇控制",
+        "设备监控",
+        "gcode-控制"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "通过 GTK signal callback 和 GLib 定时器协调滑块操作、状态回读与界面刷新，避免用户拖动时被实时状态覆盖。"
+    },
+    {
+      "id": "class:panels/fan.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/fan.py",
+      "lineRange": [
+        14,
+        179
+      ],
+      "summary": "发现并排列 Klipper 风扇设备，为 fan 和 fan_generic 提供滑块、停止及最大速度控制，同时以进度条展示不可调风扇的实时速度。",
+      "tags": [
+        "面板组件",
+        "风扇调速",
+        "实时状态",
+        "设备命名"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ks_includes/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "ks_includes/config.py",
+      "summary": "负责发现、包含、校验和合并 KlipperScreen 配置，并构建菜单、预热项、语言环境及可持久化的用户选项。",
+      "tags": [
+        "配置管理",
+        "菜单配置",
+        "国际化",
+        "配置校验",
+        "持久化"
+      ],
+      "complexity": "complex",
+      "languageNotes": "使用 Python configparser 处理分层 INI 配置，并结合 gettext 和 Jinja 条件表达式生成本地化菜单。"
+    },
+    {
+      "id": "class:ks_includes/config.py:ConfigError",
+      "type": "class",
+      "name": "ConfigError",
+      "filePath": "ks_includes/config.py",
+      "lineRange": [
+        30,
+        31
+      ],
+      "summary": "表示配置解析或校验失败，使上层能够区分用户配置问题与其他运行时异常。",
+      "tags": [
+        "配置错误",
+        "异常类型",
+        "配置校验"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:ks_includes/config.py:KlipperScreenConfig",
+      "type": "class",
+      "name": "KlipperScreenConfig",
+      "filePath": "ks_includes/config.py",
+      "lineRange": [
+        34,
+        931
+      ],
+      "summary": "集中管理 KlipperScreen 配置生命周期，包括 include 合并、合法性检查、菜单与预热项构建、语言安装和用户配置保存。",
+      "tags": [
+        "配置解析器",
+        "菜单构建",
+        "国际化",
+        "配置校验",
+        "用户选项"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:ks_includes/printer.py",
+      "type": "file",
+      "name": "printer.py",
+      "filePath": "ks_includes/printer.py",
+      "summary": "维护 Klipper 打印机配置与实时对象状态，并向界面提供工具头、加热器、风扇、传感器、电源和温度历史等派生视图。",
+      "tags": [
+        "打印机模型",
+        "状态缓存",
+        "设备发现",
+        "温度历史",
+        "Moonraker"
+      ],
+      "complexity": "complex",
+      "languageNotes": "通过字典合并 Moonraker 增量 status update，并以查询方法向 GTK 面板暴露稳定的本地状态模型。"
+    },
+    {
+      "id": "class:ks_includes/printer.py:Printer",
+      "type": "class",
+      "name": "Printer",
+      "filePath": "ks_includes/printer.py",
+      "lineRange": [
+        9,
+        438
+      ],
+      "summary": "打印机本地状态模型，负责重建配置、合并实时状态、识别设备并维护温度与 Spoolman 数据。",
+      "tags": [
+        "打印机状态",
+        "设备模型",
+        "状态更新",
+        "温度存储",
+        "Spoolman"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:screen.py",
+      "type": "file",
+      "name": "screen.py",
+      "filePath": "screen.py",
+      "summary": "KlipperScreen 的运行入口与主窗口控制器，协调 GTK 面板、主题、Moonraker 连接、打印机状态、耗材异常处理和断电恢复流程。",
+      "tags": [
+        "应用入口",
+        "GTK3",
+        "界面控制器",
+        "Moonraker",
+        "面板路由"
+      ],
+      "complexity": "complex",
+      "languageNotes": "采用 Gtk.ApplicationWindow、动态 panel 导入和 GLib 定时器构成事件驱动界面，并把网络状态变化调度到 GTK 主线程。"
+    },
+    {
+      "id": "class:screen.py:AppState",
+      "type": "class",
+      "name": "AppState",
+      "filePath": "screen.py",
+      "lineRange": [
+        47,
+        56
+      ],
+      "summary": "保存当前打印机名称、本地连接属性、初始化状态和重试计数等应用会话状态。",
+      "tags": [
+        "会话状态",
+        "连接状态",
+        "数据类"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:screen.py:KlipperScreen",
+      "type": "class",
+      "name": "KlipperScreen",
+      "filePath": "screen.py",
+      "lineRange": [
+        59,
+        1875
+      ],
+      "summary": "主 GTK 窗口和应用协调器，管理 panel 栈、样式、Moonraker 初始化、打印机状态机、耗材切换及恢复交互。",
+      "tags": [
+        "应用控制器",
+        "GTK3",
+        "面板管理",
+        "连接状态机",
+        "打印流程"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:screen.py:KlipperScreenApplication",
+      "type": "class",
+      "name": "KlipperScreenApplication",
+      "filePath": "screen.py",
+      "lineRange": [
+        1878,
+        1890
+      ],
+      "summary": "封装 Gtk.Application 生命周期，在激活时创建 KlipperScreen 主窗口，并在窗口销毁时关闭 GTK 资源。",
+      "tags": [
+        "应用生命周期",
+        "GTK3",
+        "窗口启动"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:screen.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "screen.py",
+      "lineRange": [
+        1893,
+        1927
+      ],
+      "summary": "解析命令行参数、设置日志与线程异常处理，然后创建并运行 KlipperScreenApplication。",
+      "tags": [
+        "应用入口",
+        "命令行",
+        "日志初始化",
+        "GTK3"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ks_includes/KlippyGtk.py",
+      "type": "file",
+      "name": "KlippyGtk.py",
+      "filePath": "ks_includes/KlippyGtk.py",
+      "summary": "封装 KlipperScreen 的 GTK3 控件构造、响应式布局、主题图片加载、异步缩略图缓存和对话框生命周期，为各面板提供统一的界面基础设施。",
+      "tags": [
+        "gtk3",
+        "控件工厂",
+        "主题资源",
+        "异步图片",
+        "对话框管理"
+      ],
+      "complexity": "complex",
+      "languageNotes": "通过 PyGObject 操作 GTK3，并结合 ThreadPoolExecutor、GLib.idle_add 与带锁 LRU 缓存，将图片获取放到后台线程后安全回调到界面线程。"
+    },
+    {
+      "id": "function:ks_includes/KlippyGtk.py:find_widget",
+      "type": "function",
+      "name": "find_widget",
+      "filePath": "ks_includes/KlippyGtk.py",
+      "lineRange": [
+        18,
+        26
+      ],
+      "summary": "递归遍历 GTK 容器树，返回首个符合目标类型的控件，供按钮状态和图片更新逻辑定位内部子控件。",
+      "tags": [
+        "gtk3",
+        "控件查找",
+        "递归遍历"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ks_includes/KlippyGtk.py:format_label",
+      "type": "function",
+      "name": "format_label",
+      "filePath": "ks_includes/KlippyGtk.py",
+      "lineRange": [
+        29,
+        36
+      ],
+      "summary": "查找控件中的 Gtk.Label，并统一设置换行、行数和省略策略，使触控按钮文本保持稳定布局。",
+      "tags": [
+        "gtk3",
+        "标签格式",
+        "界面布局"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:ks_includes/KlippyGtk.py:KlippyGtk",
+      "type": "class",
+      "name": "KlippyGtk",
+      "filePath": "ks_includes/KlippyGtk.py",
+      "lineRange": [
+        39,
+        380
+      ],
+      "summary": "集中管理 KlipperScreen 的尺寸缩放、温度配色、主题图标、异步图片、按钮忙碌状态、滚动容器、对话框和触控光标。",
+      "tags": [
+        "gtk3",
+        "界面服务",
+        "资源缓存",
+        "对话框管理",
+        "触控适配"
+      ],
+      "complexity": "complex",
+      "languageNotes": "类中组合 GTK 工厂方法、静态图片缓存和线程安全的 HTTP 图片缓存，并通过 shutdown 显式释放线程池。"
+    },
+    {
+      "id": "file:panels/extrude.py",
+      "type": "file",
+      "name": "extrude.py",
+      "filePath": "panels/extrude.py",
+      "summary": "实现挤出控制面板，协调工具选择、挤出距离与速度、装卸料、最低温度保护及断料传感器开关，并根据打印机状态刷新可操作性。",
+      "tags": [
+        "gtk3",
+        "挤出控制",
+        "耗材管理",
+        "温度保护",
+        "状态更新"
+      ],
+      "complexity": "complex",
+      "languageNotes": "以 ScreenPanel 为基类构建事件驱动面板，通过 Moonraker 动作和 KlippyGcodes 生成的 G-code 控制挤出机。"
+    },
+    {
+      "id": "class:panels/extrude.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/extrude.py",
+      "lineRange": [
+        15,
+        402
+      ],
+      "summary": "维护挤出面板的选中工具、距离、速度和传感器状态，在温度满足条件时执行挤出、回抽及装卸料动作。",
+      "tags": [
+        "面板控制器",
+        "挤出控制",
+        "工具选择",
+        "耗材传感器",
+        "安全检查"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/job_status.py",
+      "type": "file",
+      "name": "job_status.py",
+      "filePath": "panels/job_status.py",
+      "summary": "实现打印作业状态主面板，聚合进度、温度、坐标、挤出、耗材和时间估算，并提供暂停、恢复、取消、重启、偏移保存及缩略图交互。",
+      "tags": [
+        "gtk3",
+        "打印监控",
+        "作业控制",
+        "进度估算",
+        "偏移管理"
+      ],
+      "complexity": "complex",
+      "languageNotes": "以单个大型 ScreenPanel 子类响应 Klipper/Moonraker 状态事件，并用 GLib 定时器驱动进度、剩余时间和界面状态更新。"
+    },
+    {
+      "id": "class:panels/job_status.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/job_status.py",
+      "lineRange": [
+        19,
+        1208
+      ],
+      "summary": "协调打印作业的状态机、实时指标、控制按钮、文件元数据、缩略图和主副喷头偏移保存，是打印过程中的核心交互控制器。",
+      "tags": [
+        "面板控制器",
+        "打印状态机",
+        "实时监控",
+        "作业操作",
+        "缩略图"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/bed_mesh.py",
+      "type": "file",
+      "name": "bed_mesh.py",
+      "filePath": "panels/bed_mesh.py",
+      "summary": "提供床网配置文件的查看、加载、保存、删除与校准界面，并通过 BedMap 根据反转和旋转配置绘制当前网床高度。校准流程会串联归零、热床与喷嘴加热、龙门调平及 BED_MESH_CALIBRATE。",
+      "tags": [
+        "床网管理",
+        "gtk3-面板",
+        "校准流程",
+        "g-code",
+        "高度图"
+      ],
+      "complexity": "complex",
+      "languageNotes": "采用 Python GTK3 事件回调组织界面状态，并将多步校准命令合并为单个 G-code script，以便前序失败阻止后续探测。"
+    },
+    {
+      "id": "class:panels/bed_mesh.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/bed_mesh.py",
+      "lineRange": [
+        14,
+        319
+      ],
+      "summary": "床网操作面板，维护 profile 列表、活动网床、创建视图和 BedMap 渲染状态，并向 Klipper 发送床网管理与校准命令。",
+      "tags": [
+        "床网面板",
+        "配置文件管理",
+        "事件处理",
+        "热态校准"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/fine_tune.py",
+      "type": "file",
+      "name": "fine_tune.py",
+      "filePath": "panels/fine_tune.py",
+      "summary": "实现打印过程中的微调界面，允许用户按可配置步长调整 Z babystepping、挤出倍率和速度倍率，并随 Klipper 状态更新显示当前值。",
+      "tags": [
+        "打印微调",
+        "gtk3-面板",
+        "z-offset",
+        "挤出倍率",
+        "速度倍率"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "使用类级默认值与实例配置覆盖组合管理步长，并通过 KlippyGcodes 统一生成倍率控制命令。"
+    },
+    {
+      "id": "class:panels/fine_tune.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/fine_tune.py",
+      "lineRange": [
+        13,
+        204
+      ],
+      "summary": "打印微调面板，负责步长切换、状态同步以及 Z 偏移、流量和速度的增减与复位操作。",
+      "tags": [
+        "微调面板",
+        "状态同步",
+        "babystepping",
+        "倍率控制"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:panels/move.py",
+      "type": "file",
+      "name": "move.py",
+      "filePath": "panels/move.py",
+      "summary": "提供打印机 X/Y/Z 手动移动、归零、电机释放和双工具头切换界面，并支持方向反转、旋转布局、移动速度与距离配置。Z 轴移动会依据机械坐标边界裁剪距离，未归零时先执行 G28。",
+      "tags": [
+        "手动移动",
+        "gtk3-面板",
+        "运动安全",
+        "双工具头",
+        "g-code"
+      ],
+      "complexity": "complex",
+      "languageNotes": "将 GTK3 控件状态、Klipper 实时状态与机械坐标限制结合；相对移动后会按原坐标模式恢复 G90。"
+    },
+    {
+      "id": "class:panels/move.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/move.py",
+      "lineRange": [
+        13,
+        355
+      ],
+      "summary": "运动控制面板，构建轴向按钮和参数菜单，跟踪位置与工具头状态，并在发送相对移动前处理归零、方向映射和 Z 轴机械边界。",
+      "tags": [
+        "运动面板",
+        "坐标控制",
+        "边界保护",
+        "工具头切换",
+        "配置选项"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/main_menu.py",
+      "type": "file",
+      "name": "main_menu.py",
+      "filePath": "panels/main_menu.py",
+      "summary": "扩展通用菜单面板，在主菜单中组合温度设备列表、加热曲线、目标温度输入与 PID 校准入口，并根据屏幕方向调整布局。",
+      "tags": [
+        "主菜单",
+        "温度控制",
+        "触控面板",
+        "设备监控"
+      ],
+      "complexity": "complex",
+      "languageNotes": "使用 PyGObject 构建 GTK3 触控界面，通过 GLib 定时器刷新 HeaterGraph，并以回调方式连接温度设置和 PID 校准操作。"
+    },
+    {
+      "id": "class:panels/main_menu.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/main_menu.py",
+      "lineRange": [
+        14,
+        355
+      ],
+      "summary": "继承 panels/menu.py 的 Panel，在配置化菜单旁维护加热设备、图表可见性、数字键盘和温度目标操作。",
+      "tags": [
+        "面板组件",
+        "菜单扩展",
+        "温度控制",
+        "事件处理"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/temperature.py",
+      "type": "file",
+      "name": "temperature.py",
+      "filePath": "panels/temperature.py",
+      "summary": "实现完整的多加热设备温度面板，支持设备选择、预热方案、增量调温、直接输入、曲线显示、可见性持久化和 PID 校准。",
+      "tags": [
+        "温度控制",
+        "预热管理",
+        "触控面板",
+        "设备监控"
+      ],
+      "complexity": "complex",
+      "languageNotes": "使用 PyGObject 组合 GTK3 Grid、Popover、GestureLongPress 与 GLib 定时器，并通过 Moonraker WebSocket API 下发各类加热设备目标温度。"
+    },
+    {
+      "id": "class:panels/temperature.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/temperature.py",
+      "lineRange": [
+        16,
+        638
+      ],
+      "summary": "继承 ScreenPanel，协调加热器选择、预热参数、目标温度校验、图表刷新、长按弹出菜单和 PID 校准交互。",
+      "tags": [
+        "面板组件",
+        "温度控制",
+        "预热管理",
+        "事件处理"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/base_panel.py",
+      "type": "file",
+      "name": "base_panel.py",
+      "filePath": "panels/base_panel.py",
+      "summary": "实现 KlipperScreen 的全局基础面板，统一管理标题栏、操作栏、温度与耗材信息、电池状态、打印机型号和网络地址等跨页面界面状态。",
+      "tags": [
+        "gtk3",
+        "基础面板",
+        "界面状态",
+        "事件处理",
+        "spoolman"
+      ],
+      "complexity": "complex",
+      "languageNotes": "采用 Gtk 组件与 GLib 定时器构建事件驱动界面，并通过 ScreenPanel 复用 KlipperScreen 的面板基础能力。"
+    },
+    {
+      "id": "class:panels/base_panel.py:BasePanel",
+      "type": "class",
+      "name": "BasePanel",
+      "filePath": "panels/base_panel.py",
+      "lineRange": [
+        28,
+        837
+      ],
+      "summary": "所有功能面板外层容器的控制类，负责页面导航、标题栏设备展示、快捷操作、更新对话框以及周期性系统状态刷新。",
+      "tags": [
+        "gtk3",
+        "面板容器",
+        "导航控制",
+        "状态协调",
+        "事件处理"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/zcalibrate.py",
+      "type": "file",
+      "name": "zcalibrate.py",
+      "filePath": "panels/zcalibrate.py",
+      "summary": "提供 Z 轴校准触屏界面，组织 PROBE_CALIBRATE、Z_ENDSTOP_CALIBRATE 和 ZMAX_PROBE_CALIBRATE 的命令选择、运动流程、结果预览与确认状态。",
+      "tags": [
+        "gtk3",
+        "z轴校准",
+        "探针校准",
+        "硬件安全",
+        "状态机"
+      ],
+      "complexity": "complex",
+      "languageNotes": "界面通过 Moonraker gcode_script 异步提交多段 G-code，并依据 manual_probe 与 probe 状态更新校准状态机。"
+    },
+    {
+      "id": "class:panels/zcalibrate.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/zcalibrate.py",
+      "lineRange": [
+        12,
+        657
+      ],
+      "summary": "Z 轴校准页面控制器，根据打印机配置生成可用校准方式，计算安全探测位置，并协调 TESTZ、ACCEPT、ABORT、回零和 Z 最大位置确认流程。",
+      "tags": [
+        "gtk3",
+        "校准控制器",
+        "g-code",
+        "状态机",
+        "硬件安全"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/KlipperScreen-start.sh",
+      "type": "file",
+      "name": "KlipperScreen-start.sh",
+      "filePath": "scripts/KlipperScreen-start.sh",
+      "summary": "作为 KlipperScreen 的显示会话启动入口，根据 BACKEND 选择 X11、Cage 或 Weston，并允许本地启动脚本覆盖默认流程。它还负责保留 Plymouth 画面交接、准备运行时目录及处理合成器进程生命周期。",
+      "tags": [
+        "启动入口",
+        "显示后端",
+        "系统服务",
+        "启动交接",
+        "进程管理"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Bash 脚本通过环境变量、命令可用性检测和 exec 替换进程，使不同显示后端共享同一系统服务入口。"
+    },
+    {
+      "id": "function:scripts/KlipperScreen-start.sh:start_x11",
+      "type": "function",
+      "name": "start_x11",
+      "filePath": "scripts/KlipperScreen-start.sh",
+      "lineRange": [
+        17,
+        31
+      ],
+      "summary": "清除旧的 X11 交接标记并在可用时预热 Panfrost 渲染节点，然后以保留根窗口背景的方式启动 Xorg 客户端，减少 Plymouth 切换期间的黑屏。",
+      "tags": [
+        "显示后端",
+        "启动交接",
+        "图形预热",
+        "黑屏规避"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/KlipperScreen-start.sh:start_weston",
+      "type": "function",
+      "name": "start_weston",
+      "filePath": "scripts/KlipperScreen-start.sh",
+      "lineRange": [
+        38,
+        79
+      ],
+      "summary": "初始化 Wayland 运行时目录和 socket，后台启动 Weston kiosk 合成器并轮询其就绪状态；若进程提前退出则终止启动，并通过退出陷阱清理子进程。",
+      "tags": [
+        "显示后端",
+        "合成器",
+        "进程管理",
+        "就绪检测",
+        "异常处理"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:config/main_menu.conf",
+      "type": "file",
+      "name": "main_menu.conf",
+      "filePath": "config/main_menu.conf",
+      "summary": "定义 KlipperScreen 主菜单及“更多”子菜单，通过 Jinja 条件根据打印机能力、Moonraker 服务和运行状态动态显示移动、温控、调平、校准与系统功能入口。",
+      "tags": [
+        "菜单配置",
+        "面板路由",
+        "能力检测",
+        "状态条件"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "采用分层 INI 菜单段和 Jinja 表达式声明界面入口及启用条件。"
+    },
+    {
+      "id": "file:config/print_menu.conf",
+      "type": "file",
+      "name": "print_menu.conf",
+      "filePath": "config/print_menu.conf",
+      "summary": "定义打印控制阶段的菜单入口，提供温度、风扇、移动、挤出、电源和状态查看功能，并显式隐藏打印期间不适合开放的摄像头、网络、系统、引脚与锁屏操作。",
+      "tags": [
+        "打印控制",
+        "菜单配置",
+        "面板路由",
+        "安全限制"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "采用 Jinja 状态表达式和固定禁用条件约束打印期间可访问的界面功能。"
+    },
+    {
+      "id": "file:ks_includes/locales/KlipperScreen.pot",
+      "type": "file",
+      "name": "KlipperScreen.pot",
+      "filePath": "ks_includes/locales/KlipperScreen.pot",
+      "summary": "KlipperScreen 的 gettext 消息模板，集中定义主菜单、运动与温控、网络、打印状态、校准、双喷头及断电续打等界面文案，供各语言翻译目录生成和同步本地化条目。",
+      "tags": [
+        "本地化",
+        "界面文案",
+        "翻译模板",
+        "打印机控制"
+      ],
+      "complexity": "complex",
+      "languageNotes": "采用 gettext POT 格式，以空 msgstr 保存待翻译源消息，并包含复数形式、Python 百分号格式和 Python 花括号格式占位符。"
+    },
+    {
+      "id": "resource:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
+      "type": "resource",
+      "name": "KlipperScreen.mo",
+      "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
+      "summary": "KlipperScreen 简体中文界面的已编译 gettext 消息目录，供运行时直接加载本地化文本。该二进制资源仅按文件级元数据建模，不作为源码解码。",
+      "tags": [
+        "简体中文",
+        "本地化资源",
+        "编译目录"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
+      "type": "file",
+      "name": "KlipperScreen.po",
+      "filePath": "ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
+      "summary": "维护 KlipperScreen 简体中文界面文案及 gettext 元数据，是生成运行时消息目录的可编辑翻译源。",
+      "tags": [
+        "简体中文",
+        "翻译目录",
+        "界面文案",
+        "国际化"
+      ],
+      "complexity": "complex",
+      "languageNotes": "采用 gettext PO 的 msgid/msgstr 对维护单数形式的简体中文翻译。"
+    },
+    {
+      "id": "file:ks_includes/sdbus_nm.py",
+      "type": "file",
+      "name": "sdbus_nm.py",
+      "filePath": "ks_includes/sdbus_nm.py",
+      "summary": "封装 NetworkManager 的 sdbus 系统总线接口，统一提供无线接口发现、热点扫描、连接配置、IP 查询及连接状态监控。",
+      "tags": [
+        "网络管理",
+        "系统总线",
+        "无线网络",
+        "连接管理"
+      ],
+      "complexity": "complex",
+      "languageNotes": "以同步 sdbus 代理对象封装 NetworkManager，并通过轮询状态向 GTK 界面反馈连接结果。"
+    },
+    {
+      "id": "function:ks_includes/sdbus_nm.py:get_encryption",
+      "type": "function",
+      "name": "get_encryption",
+      "filePath": "ks_includes/sdbus_nm.py",
+      "lineRange": [
+        39,
+        64
+      ],
+      "summary": "把 NetworkManager 接入点安全标志转换为可读的加密方式列表，并识别开放网络。",
+      "tags": [
+        "安全解析",
+        "无线网络",
+        "格式转换"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ks_includes/sdbus_nm.py:WifiChannels",
+      "type": "function",
+      "name": "WifiChannels",
+      "filePath": "ks_includes/sdbus_nm.py",
+      "lineRange": [
+        67,
+        85
+      ],
+      "summary": "根据无线频率计算对应频段和信道编号，覆盖常见的 2.4、5 和 6 GHz 频段。",
+      "tags": [
+        "信道换算",
+        "无线网络",
+        "工具函数"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:ks_includes/sdbus_nm.py:SdbusNm",
+      "type": "class",
+      "name": "SdbusNm",
+      "filePath": "ks_includes/sdbus_nm.py",
+      "lineRange": [
+        88,
+        456
+      ],
+      "summary": "管理 NetworkManager 系统总线会话和选定网卡，负责扫描、保存、连接、删除网络以及监控连接状态。",
+      "tags": [
+        "网络服务",
+        "系统总线",
+        "状态监控",
+        "连接配置"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/network.py",
+      "type": "file",
+      "name": "network.py",
+      "filePath": "panels/network.py",
+      "summary": "实现触屏网络设置面板，展示有线与无线接口、IP 和信号状态，并处理扫描、认证、连接及删除网络等交互。",
+      "tags": [
+        "触屏面板",
+        "网络设置",
+        "界面组件",
+        "状态刷新"
+      ],
+      "complexity": "complex",
+      "languageNotes": "GTK 面板通过 GLib 定时器轮询 NetworkManager 状态，并在页面停用时撤销定时任务。"
+    },
+    {
+      "id": "class:panels/network.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/network.py",
+      "lineRange": [
+        16,
+        596
+      ],
+      "summary": "网络设置页面控制器，协调 GTK 控件、SdbusNm 网络操作、接口切换和周期性状态刷新。",
+      "tags": [
+        "触屏面板",
+        "网络控制器",
+        "事件处理",
+        "定时刷新"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:panels/offset_control.py",
+      "type": "file",
+      "name": "offset_control.py",
+      "filePath": "panels/offset_control.py",
+      "summary": "实现双喷头多点 XYZ 偏移校准面板，记录校准网格、发送微调与点位移动命令，并通过单次 SAVE_CONFIG 流程持久化结果。",
+      "tags": [
+        "触屏面板",
+        "偏移校准",
+        "双喷头",
+        "配置持久化"
+      ],
+      "complexity": "complex",
+      "languageNotes": "面板通过订阅状态记录实际偏移，并用重入标志保护会触发 Klippy 重启的保存流程。"
+    },
+    {
+      "id": "class:panels/offset_control.py:Panel",
+      "type": "class",
+      "name": "Panel",
+      "filePath": "panels/offset_control.py",
+      "lineRange": [
+        12,
+        422
+      ],
+      "summary": "偏移校准页面控制器，管理校准点序列、XYZ 微调、OffsetMap 可视化和防重复保存状态。",
+      "tags": [
+        "偏移校准",
+        "页面控制器",
+        "网格记录",
+        "重入保护"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:scripts/KlipperScreen.service",
+      "type": "file",
+      "name": "KlipperScreen.service",
+      "filePath": "scripts/KlipperScreen.service",
+      "summary": "定义 KlipperScreen 的 systemd 系统服务，协调 Plymouth 退出、独立运行时目录、X11 启动和显示就绪等待，并在失败后自动重启。",
+      "tags": [
+        "系统服务",
+        "进程管理",
+        "触屏启动",
+        "显示交接"
+      ],
+      "complexity": "simple",
+      "languageNotes": "模板中的用户、目录和后端占位符由安装流程替换，服务顺序用于避免启动阶段黑屏。"
+    },
+    {
+      "id": "file:styles/base.css",
+      "type": "file",
+      "name": "base.css",
+      "filePath": "styles/base.css",
+      "summary": "定义 KlipperScreen 的基础 GTK 主题，包括全局色板、按钮与列表状态、标题栏、键盘、消息弹窗和图表标签等共享样式。",
+      "tags": [
+        "基础主题",
+        "界面样式",
+        "共享组件",
+        "状态配色"
+      ],
+      "complexity": "complex",
+      "languageNotes": "使用 GTK CSS 颜色变量和控件伪状态统一触屏界面的视觉反馈。"
     }
   ],
   "edges": [
@@ -5321,41 +5371,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:ks_includes/screen_panel.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/adjusting_offset.py",
-      "target": "class:panels/adjusting_offset.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/adjusting_offset.py",
-      "target": "class:panels/adjusting_offset.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/adjusting_offset.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/adjusting_offset.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:panels/camera.py",
       "target": "class:panels/camera.py:Panel",
       "type": "contains",
@@ -5434,34 +5449,6 @@
     },
     {
       "source": "file:panels/example.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/fan.py",
-      "target": "class:panels/fan.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/fan.py",
-      "target": "class:panels/fan.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/fan.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/fan.py",
       "target": "file:ks_includes/screen_panel.py",
       "type": "imports",
       "direction": "forward",
@@ -5923,34 +5910,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:ks_includes/config.py",
-      "target": "class:ks_includes/config.py:ConfigError",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/config.py",
-      "target": "class:ks_includes/config.py:ConfigError",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/config.py",
-      "target": "class:ks_includes/config.py:KlipperScreenConfig",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/config.py",
-      "target": "class:ks_includes/config.py:KlipperScreenConfig",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "file:ks_includes/files.py",
       "target": "class:ks_includes/files.py:KlippyFiles",
       "type": "contains",
@@ -5974,20 +5933,6 @@
     {
       "source": "file:ks_includes/notification_handler.py",
       "target": "class:ks_includes/notification_handler.py:NotificationHandler",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/printer.py",
-      "target": "class:ks_includes/printer.py:Printer",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/printer.py",
-      "target": "class:ks_includes/printer.py:Printer",
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
@@ -6058,62 +6003,6 @@
     {
       "source": "file:ks_includes/widgets/screensaver.py",
       "target": "class:ks_includes/widgets/screensaver.py:ScreenSaver",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:AppState",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:AppState",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:KlipperScreen",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:KlipperScreen",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:KlipperScreenApplication",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:screen.py",
-      "target": "class:screen.py:KlipperScreenApplication",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:screen.py",
-      "target": "function:screen.py:main",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:screen.py",
-      "target": "function:screen.py:main",
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
@@ -6140,153 +6029,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/config.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/files.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/KlippyRest.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/KlippyUDS.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/KlippyWebsocket.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/notification_handler.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/printer.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/spoolman_api.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/widgets/keyboard.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/widgets/lockscreen.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/widgets/prompts.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:ks_includes/widgets/screensaver.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:screen.py",
-      "target": "file:panels/base_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "function:ks_includes/KlippyGtk.py:find_widget",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "function:ks_includes/KlippyGtk.py:find_widget",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "function:ks_includes/KlippyGtk.py:format_label",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "function:ks_includes/KlippyGtk.py:format_label",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "class:ks_includes/KlippyGtk.py:KlippyGtk",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "class:ks_includes/KlippyGtk.py:KlippyGtk",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/KlippyGtk.py",
-      "target": "file:ks_includes/widgets/scroll.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:ks_includes/widgets/autogrid.py",
       "target": "class:ks_includes/widgets/autogrid.py:AutoGrid",
       "type": "contains",
@@ -6327,55 +6069,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "class:panels/extrude.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "class:panels/extrude.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/extrude.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "file:ks_includes/KlippyGcodes.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/extrude.py",
-      "target": "file:ks_includes/widgets/autogrid.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:panels/gcodes.py",
@@ -6414,13 +6107,6 @@
     },
     {
       "source": "file:panels/gcodes.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/gcodes.py",
       "target": "file:ks_includes/screen_panel.py",
       "type": "imports",
       "direction": "forward",
@@ -6429,41 +6115,6 @@
     {
       "source": "file:panels/gcodes.py",
       "target": "file:ks_includes/widgets/flowboxchild_extended.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/job_status.py",
-      "target": "class:panels/job_status.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/job_status.py",
-      "target": "class:panels/job_status.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/job_status.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/job_status.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/job_status.py",
-      "target": "file:ks_includes/screen_panel.py",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -6488,13 +6139,6 @@
       "type": "inherits",
       "direction": "forward",
       "weight": 0.9
-    },
-    {
-      "source": "file:panels/printer_select.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:panels/printer_select.py",
@@ -6582,90 +6226,6 @@
     },
     {
       "source": "file:panels/bed_level.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/bed_level.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/bed_mesh.py",
-      "target": "class:panels/bed_mesh.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/bed_mesh.py",
-      "target": "class:panels/bed_mesh.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/bed_mesh.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/bed_mesh.py",
-      "target": "file:ks_includes/KlippyGcodes.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/bed_mesh.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/bed_mesh.py",
-      "target": "file:ks_includes/widgets/bedmap.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/fine_tune.py",
-      "target": "class:panels/fine_tune.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/fine_tune.py",
-      "target": "class:panels/fine_tune.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/fine_tune.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/fine_tune.py",
-      "target": "file:ks_includes/KlippyGcodes.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/fine_tune.py",
       "target": "file:ks_includes/screen_panel.py",
       "type": "imports",
       "direction": "forward",
@@ -6749,41 +6309,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:panels/move.py",
-      "target": "class:panels/move.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/move.py",
-      "target": "class:panels/move.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/move.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/move.py",
-      "target": "file:ks_includes/KlippyGcodes.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/move.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:ks_includes/widgets/heatergraph.py",
       "target": "class:ks_includes/widgets/heatergraph.py:HeaterGraph",
       "type": "contains",
@@ -6810,55 +6335,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "class:panels/main_menu.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "class:panels/main_menu.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/main_menu.py:Panel",
-      "target": "class:panels/menu.py:Panel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "file:ks_includes/widgets/heatergraph.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "file:ks_includes/widgets/keypad.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/main_menu.py",
-      "target": "file:panels/menu.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:panels/menu.py",
@@ -6973,55 +6449,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:panels/temperature.py",
-      "target": "class:panels/temperature.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/temperature.py",
-      "target": "class:panels/temperature.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/temperature.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/temperature.py",
-      "target": "file:ks_includes/KlippyGtk.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/temperature.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/temperature.py",
-      "target": "file:ks_includes/widgets/heatergraph.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/temperature.py",
-      "target": "file:ks_includes/widgets/keypad.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:ks_includes/svg_gradient.py",
       "target": "function:ks_includes/svg_gradient.py:normalize_hex",
       "type": "contains",
@@ -7090,34 +6517,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:panels/base_panel.py",
-      "target": "class:panels/base_panel.py:BasePanel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/base_panel.py",
-      "target": "class:panels/base_panel.py:BasePanel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:panels/base_panel.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/base_panel.py",
-      "target": "file:ks_includes/svg_gradient.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
     },
     {
       "source": "file:panels/spoolman.py",
@@ -7218,41 +6617,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:panels/zcalibrate.py",
-      "target": "class:panels/zcalibrate.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/zcalibrate.py",
-      "target": "class:panels/zcalibrate.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "class:panels/zcalibrate.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
-      "direction": "forward",
-      "weight": 0.9
-    },
-    {
-      "source": "file:panels/zcalibrate.py",
-      "target": "file:ks_includes/screen_panel.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:panels/zcalibrate.py",
-      "target": "file:ks_includes/widgets/combo.py",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:scripts/KlipperScreen-install.sh",
       "target": "function:scripts/KlipperScreen-install.sh:install_graphical_backend",
       "type": "contains",
@@ -7316,13 +6680,6 @@
       "weight": 1
     },
     {
-      "source": "file:scripts/KlipperScreen-start.sh",
-      "target": "function:scripts/KlipperScreen-start.sh:start_weston",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
       "source": "file:ks_includes/offsetmap.py",
       "target": "class:ks_includes/offsetmap.py:OffsetMap",
       "type": "contains",
@@ -7332,48 +6689,6 @@
     {
       "source": "file:ks_includes/offsetmap.py",
       "target": "class:ks_includes/offsetmap.py:OffsetMap",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "class:ks_includes/sdbus_nm.py:SdbusNm",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "class:ks_includes/sdbus_nm.py:SdbusNm",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "function:ks_includes/sdbus_nm.py:get_encryption",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "function:ks_includes/sdbus_nm.py:get_encryption",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "function:ks_includes/sdbus_nm.py:WifiChannels",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:ks_includes/sdbus_nm.py",
-      "target": "function:ks_includes/sdbus_nm.py:WifiChannels",
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
@@ -7402,34 +6717,6 @@
     {
       "source": "file:panels/exclude.py",
       "target": "class:panels/exclude.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:panels/network.py",
-      "target": "class:panels/network.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/network.py",
-      "target": "class:panels/network.py:Panel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:panels/offset_control.py",
-      "target": "class:panels/offset_control.py:Panel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:panels/offset_control.py",
-      "target": "class:panels/offset_control.py:Panel",
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
@@ -7449,6 +6736,839 @@
       "weight": 0.7
     },
     {
+      "source": "class:panels/exclude.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/adjusting_offset.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/adjusting_offset.py",
+      "target": "class:panels/adjusting_offset.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/adjusting_offset.py",
+      "target": "class:panels/adjusting_offset.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/adjusting_offset.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/fan.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/fan.py",
+      "target": "class:panels/fan.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/fan.py",
+      "target": "class:panels/fan.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/fan.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:ks_includes/config.py",
+      "target": "class:ks_includes/config.py:ConfigError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/config.py",
+      "target": "class:ks_includes/config.py:ConfigError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/config.py",
+      "target": "class:ks_includes/config.py:KlipperScreenConfig",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/config.py",
+      "target": "class:ks_includes/config.py:KlipperScreenConfig",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/printer.py",
+      "target": "class:ks_includes/printer.py:Printer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/printer.py",
+      "target": "class:ks_includes/printer.py:Printer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:AppState",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:AppState",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:KlipperScreen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:KlipperScreen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:KlipperScreenApplication",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:screen.py",
+      "target": "class:screen.py:KlipperScreenApplication",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:screen.py",
+      "target": "function:screen.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:screen.py",
+      "target": "function:screen.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/files.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/KlippyRest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/KlippyUDS.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/KlippyWebsocket.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/notification_handler.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/printer.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/spoolman_api.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/widgets/keyboard.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/widgets/lockscreen.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/widgets/prompts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:ks_includes/widgets/screensaver.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:screen.py",
+      "target": "file:panels/base_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/config.py:KlipperScreenConfig",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/printer.py:Printer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/widgets/screensaver.py:ScreenSaver",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/widgets/lockscreen.py:LockScreen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/KlippyGtk.py:KlippyGtk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:panels/base_panel.py:BasePanel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/KlippyRest.py:KlippyRest",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/notification_handler.py:NotificationHandler",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/KlippyUDS.py:KlippyUDS",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/KlippyWebsocket.py:KlippyWebsocket",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/spoolman_api.py:SpoolmanAPI",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/files.py:KlippyFiles",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/widgets/prompts.py:Prompt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:screen.py:KlipperScreen",
+      "target": "class:ks_includes/widgets/keyboard.py:Keyboard",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "function:ks_includes/KlippyGtk.py:find_widget",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "function:ks_includes/KlippyGtk.py:format_label",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "class:ks_includes/KlippyGtk.py:KlippyGtk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "class:panels/extrude.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/job_status.py",
+      "target": "class:panels/job_status.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "function:ks_includes/KlippyGtk.py:find_widget",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "function:ks_includes/KlippyGtk.py:format_label",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "class:ks_includes/KlippyGtk.py:KlippyGtk",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "class:panels/extrude.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:panels/job_status.py",
+      "target": "class:panels/job_status.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/KlippyGtk.py",
+      "target": "file:ks_includes/widgets/scroll.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "file:ks_includes/KlippyGcodes.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/extrude.py",
+      "target": "file:ks_includes/widgets/autogrid.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/job_status.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/job_status.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:panels/extrude.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:panels/job_status.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/bed_mesh.py",
+      "target": "class:panels/bed_mesh.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/bed_mesh.py",
+      "target": "class:panels/bed_mesh.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/bed_mesh.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/bed_mesh.py",
+      "target": "file:ks_includes/KlippyGcodes.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/bed_mesh.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/bed_mesh.py",
+      "target": "file:ks_includes/widgets/bedmap.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/fine_tune.py",
+      "target": "class:panels/fine_tune.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/fine_tune.py",
+      "target": "class:panels/fine_tune.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/fine_tune.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/fine_tune.py",
+      "target": "file:ks_includes/KlippyGcodes.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/fine_tune.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/move.py",
+      "target": "class:panels/move.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/move.py",
+      "target": "class:panels/move.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/move.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/move.py",
+      "target": "file:ks_includes/KlippyGcodes.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/move.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "class:panels/main_menu.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "class:panels/main_menu.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/main_menu.py:Panel",
+      "target": "class:panels/menu.py:Panel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "file:ks_includes/widgets/heatergraph.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "file:ks_includes/widgets/keypad.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/main_menu.py",
+      "target": "file:panels/menu.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "class:panels/temperature.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "class:panels/temperature.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/temperature.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "file:ks_includes/widgets/heatergraph.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/temperature.py",
+      "target": "file:ks_includes/widgets/keypad.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/base_panel.py",
+      "target": "class:panels/base_panel.py:BasePanel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/base_panel.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/base_panel.py",
+      "target": "file:ks_includes/svg_gradient.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:panels/base_panel.py:BasePanel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:panels/base_panel.py",
+      "target": "function:ks_includes/svg_gradient.py:apply_filament_gradient",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:panels/base_panel.py",
+      "target": "function:ks_includes/svg_gradient.py:filament_colors_from_dict",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:panels/zcalibrate.py",
+      "target": "class:panels/zcalibrate.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/zcalibrate.py",
+      "target": "file:ks_includes/screen_panel.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:panels/zcalibrate.py",
+      "target": "file:ks_includes/widgets/combo.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "class:panels/zcalibrate.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "file:scripts/KlipperScreen-start.sh",
+      "target": "function:scripts/KlipperScreen-start.sh:start_x11",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:scripts/KlipperScreen-start.sh",
+      "target": "function:scripts/KlipperScreen-start.sh:start_weston",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "resource:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
+      "target": "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "function:ks_includes/sdbus_nm.py:get_encryption",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "function:ks_includes/sdbus_nm.py:WifiChannels",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "class:ks_includes/sdbus_nm.py:SdbusNm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "function:ks_includes/sdbus_nm.py:get_encryption",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "function:ks_includes/sdbus_nm.py:WifiChannels",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ks_includes/sdbus_nm.py",
+      "target": "class:ks_includes/sdbus_nm.py:SdbusNm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
       "source": "file:panels/network.py",
       "target": "file:ks_includes/screen_panel.py",
       "type": "imports",
@@ -7461,6 +7581,34 @@
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
+    },
+    {
+      "source": "file:panels/network.py",
+      "target": "class:panels/network.py:Panel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:panels/network.py",
+      "target": "class:panels/network.py:Panel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "class:panels/network.py:Panel",
+      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
+      "type": "inherits",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "class:panels/network.py:Panel",
+      "target": "class:ks_includes/sdbus_nm.py:SdbusNm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     },
     {
       "source": "file:panels/offset_control.py",
@@ -7477,18 +7625,18 @@
       "weight": 0.7
     },
     {
-      "source": "class:panels/exclude.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
+      "source": "file:panels/offset_control.py",
+      "target": "class:panels/offset_control.py:Panel",
+      "type": "contains",
       "direction": "forward",
-      "weight": 0.9
+      "weight": 1.0
     },
     {
-      "source": "class:panels/network.py:Panel",
-      "target": "class:ks_includes/screen_panel.py:ScreenPanel",
-      "type": "inherits",
+      "source": "file:panels/offset_control.py",
+      "target": "class:panels/offset_control.py:Panel",
+      "type": "exports",
       "direction": "forward",
-      "weight": 0.9
+      "weight": 0.8
     },
     {
       "source": "class:panels/offset_control.py:Panel",
@@ -7496,111 +7644,172 @@
       "type": "inherits",
       "direction": "forward",
       "weight": 0.9
+    },
+    {
+      "source": "file:panels/offset_control.py",
+      "target": "class:ks_includes/offsetmap.py:OffsetMap",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:scripts/KlipperScreen.service",
+      "target": "file:panels/network.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:scripts/KlipperScreen.service",
+      "target": "file:panels/offset_control.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:styles/base.css",
+      "target": "file:panels/network.py",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ks_includes/screen_panel.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:panels/bed_level.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:panels/gcodes.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:panels/printer_select.py",
+      "target": "file:ks_includes/KlippyGtk.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
     {
       "id": "layer:application",
-      "name": "应用入口与编排",
-      "description": "由 screen.py 启动 GTK3 应用，建立 Moonraker 连接并负责全局状态、面板路由和生命周期编排。",
+      "name": "应用入口与全局编排",
+      "description": "启动 GTK3 主窗口，协调 Moonraker 连接、打印机状态、面板导航、异常处理与应用生命周期。",
       "nodeIds": [
         "file:screen.py"
       ]
     },
     {
       "id": "layer:ui-panels",
-      "name": "触屏功能面板",
-      "description": "承载打印、移动、温控、网络、校准和系统管理等面向操作者的 GTK3 交互流程。",
+      "name": "打印机功能面板",
+      "description": "承载打印控制、运动、温度、校准、网络和系统管理等面向操作者的触屏业务流程。",
       "nodeIds": [
+        "file:panels/__init__.py",
         "file:panels/adjusting_offset.py",
+        "file:panels/base_panel.py",
+        "file:panels/bed_level.py",
+        "file:panels/bed_mesh.py",
         "file:panels/camera.py",
         "file:panels/console.py",
         "file:panels/example.py",
+        "file:panels/exclude.py",
+        "file:panels/extrude.py",
         "file:panels/fan.py",
+        "file:panels/fine_tune.py",
         "file:panels/gcode_macros.py",
+        "file:panels/gcodes.py",
         "file:panels/input_shaper.py",
+        "file:panels/job_status.py",
+        "file:panels/led.py",
         "file:panels/limits.py",
+        "file:panels/main_menu.py",
+        "file:panels/menu.py",
+        "file:panels/move_advanced.py",
+        "file:panels/move.py",
+        "file:panels/network.py",
         "file:panels/notifications.py",
+        "file:panels/offset_control.py",
         "file:panels/pins.py",
         "file:panels/power.py",
         "file:panels/pressure_advance.py",
+        "file:panels/printer_select.py",
         "file:panels/retraction.py",
         "file:panels/settings.py",
         "file:panels/shutdown.py",
         "file:panels/splash_screen.py",
-        "file:panels/system.py",
-        "file:panels/updater.py",
-        "file:panels/extrude.py",
-        "file:panels/gcodes.py",
-        "file:panels/job_status.py",
-        "file:panels/printer_select.py",
-        "file:panels/bed_level.py",
-        "file:panels/bed_mesh.py",
-        "file:panels/fine_tune.py",
-        "file:panels/led.py",
-        "file:panels/move.py",
-        "file:panels/main_menu.py",
-        "file:panels/menu.py",
-        "file:panels/move_advanced.py",
         "file:panels/spool_editor.py",
-        "file:panels/temperature.py",
-        "file:panels/base_panel.py",
         "file:panels/spoolman.py",
-        "file:panels/zcalibrate.py",
-        "file:panels/__init__.py",
-        "file:panels/exclude.py",
-        "file:panels/network.py",
-        "file:panels/offset_control.py"
+        "file:panels/system.py",
+        "file:panels/temperature.py",
+        "file:panels/updater.py",
+        "file:panels/zcalibrate.py"
       ]
     },
     {
       "id": "layer:core-integration",
-      "name": "核心集成服务",
-      "description": "封装 Moonraker 通信、打印机状态、配置、文件、通知和面板公共能力，为界面层提供稳定接口。",
+      "name": "核心集成与状态服务",
+      "description": "封装 Moonraker 通信、打印机对象状态、配置解析、文件管理、通知和面板公共基础能力。",
       "nodeIds": [
+        "file:ks_includes/config.py",
+        "file:ks_includes/emptyCursor.xbm",
+        "file:ks_includes/files.py",
         "file:ks_includes/functions.py",
-        "file:ks_includes/screen_panel.py",
+        "file:ks_includes/KlippyGcodes.py",
+        "file:ks_includes/KlippyGtk.py",
         "file:ks_includes/KlippyRest.py",
         "file:ks_includes/KlippyUDS.py",
         "file:ks_includes/KlippyWebsocket.py",
         "file:ks_includes/MoonrakerApi.py",
-        "file:ks_includes/config.py",
-        "file:ks_includes/files.py",
         "file:ks_includes/notification_handler.py",
-        "file:ks_includes/printer.py",
-        "file:ks_includes/spoolman_api.py",
-        "file:ks_includes/KlippyGtk.py",
-        "file:ks_includes/KlippyGcodes.py",
-        "file:ks_includes/svg_gradient.py",
-        "file:ks_includes/emptyCursor.xbm",
         "file:ks_includes/offsetmap.py",
-        "file:ks_includes/sdbus_nm.py"
+        "file:ks_includes/printer.py",
+        "file:ks_includes/screen_panel.py",
+        "file:ks_includes/sdbus_nm.py",
+        "file:ks_includes/spoolman_api.py",
+        "file:ks_includes/svg_gradient.py"
       ]
     },
     {
       "id": "layer:widgets",
       "name": "共享 GTK 组件",
-      "description": "提供键盘、图表、自动网格、对象图和锁屏等可复用 GTK 控件，供多个触屏面板组合使用。",
+      "description": "提供键盘、图表、网格、床面图、提示框和屏保等可复用 GTK3 控件。",
       "nodeIds": [
+        "file:ks_includes/widgets/autogrid.py",
+        "file:ks_includes/widgets/bedmap.py",
+        "file:ks_includes/widgets/combo.py",
+        "file:ks_includes/widgets/flowboxchild_extended.py",
+        "file:ks_includes/widgets/heatergraph.py",
         "file:ks_includes/widgets/keyboard.py",
+        "file:ks_includes/widgets/keypad.py",
         "file:ks_includes/widgets/lockscreen.py",
+        "file:ks_includes/widgets/objectmap.py",
         "file:ks_includes/widgets/prompts.py",
         "file:ks_includes/widgets/screensaver.py",
-        "file:ks_includes/widgets/autogrid.py",
-        "file:ks_includes/widgets/flowboxchild_extended.py",
-        "file:ks_includes/widgets/scroll.py",
-        "file:ks_includes/widgets/bedmap.py",
-        "file:ks_includes/widgets/heatergraph.py",
-        "file:ks_includes/widgets/keypad.py",
-        "file:ks_includes/widgets/combo.py",
-        "file:ks_includes/widgets/objectmap.py"
+        "file:ks_includes/widgets/scroll.py"
       ]
     },
     {
       "id": "layer:localization",
-      "name": "本地化资源",
-      "description": "维护 gettext 模板、各语言翻译源和编译目录，使触屏界面能够按系统语言显示。",
+      "name": "界面本地化资源",
+      "description": "保存 gettext 模板、各语言翻译目录及编译后的消息资源，为界面提供多语言文本。",
       "nodeIds": [
+        "config:ks_includes/locales/keyboard.xml",
         "config:ks_includes/locales/stats/ar.json",
         "config:ks_includes/locales/stats/bg.json",
         "config:ks_includes/locales/stats/cs.json",
@@ -7617,8 +7826,8 @@
         "config:ks_includes/locales/stats/lt.json",
         "config:ks_includes/locales/stats/nl.json",
         "config:ks_includes/locales/stats/pl.json",
-        "config:ks_includes/locales/stats/pt.json",
         "config:ks_includes/locales/stats/pt_BR.json",
+        "config:ks_includes/locales/stats/pt.json",
         "config:ks_includes/locales/stats/ru.json",
         "config:ks_includes/locales/stats/sk.json",
         "config:ks_includes/locales/stats/tr.json",
@@ -7656,7 +7865,6 @@
         "file:ks_includes/locales/it/LC_MESSAGES/KlipperScreen.po",
         "file:ks_includes/locales/jp/LC_MESSAGES/KlipperScreen.mo",
         "file:ks_includes/locales/jp/LC_MESSAGES/KlipperScreen.po",
-        "config:ks_includes/locales/keyboard.xml",
         "file:ks_includes/locales/KlipperScreen.pot",
         "file:ks_includes/locales/ko/LC_MESSAGES/KlipperScreen.mo",
         "file:ks_includes/locales/ko/LC_MESSAGES/KlipperScreen.po",
@@ -7686,7 +7894,6 @@
         "file:ks_includes/locales/uk/LC_MESSAGES/KlipperScreen.po",
         "file:ks_includes/locales/vi/LC_MESSAGES/KlipperScreen.mo",
         "file:ks_includes/locales/vi/LC_MESSAGES/KlipperScreen.po",
-        "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo",
         "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
         "file:ks_includes/locales/zh_TW/LC_MESSAGES/KlipperScreen.mo",
         "file:ks_includes/locales/zh_TW/LC_MESSAGES/KlipperScreen.po"
@@ -7695,9 +7902,8 @@
     {
       "id": "layer:styles-assets",
       "name": "主题与视觉资源",
-      "description": "定义通用样式、配色主题、机型外观配置及文档样式，控制 1024×600 触屏界面的视觉呈现。",
+      "description": "定义基础样式、主题配色、图表颜色和打印机视觉资源，统一触屏界面的外观。",
       "nodeIds": [
-        "file:docs/stylesheets/extra.css",
         "file:styles/base.conf",
         "file:styles/base.css",
         "file:styles/colorized/style.conf",
@@ -7715,8 +7921,10 @@
     {
       "id": "layer:config",
       "name": "配置与项目元数据",
-      "description": "集中保存菜单默认值、开发工具、文档构建、依赖和 GitHub 模板等项目配置。",
+      "description": "集中管理菜单默认值、项目工具链、文档构建、依赖清单和 GitHub 协作配置。",
       "nodeIds": [
+        "config:.github/dependabot.yml",
+        "config:.github/FUNDING.yml",
         "config:.github/ISSUE_TEMPLATE/bug_report.yml",
         "config:.github/ISSUE_TEMPLATE/config.yml",
         "config:.github/ISSUE_TEMPLATE/feature_request.yml",
@@ -7724,8 +7932,6 @@
         "config:.readthedocs.yaml",
         "config:mkdocs.yml",
         "config:pyproject.toml",
-        "config:.github/dependabot.yml",
-        "config:.github/FUNDING.yml",
         "file:config/defaults.conf",
         "file:config/main_menu.conf",
         "file:config/move_menu.conf",
@@ -7736,183 +7942,199 @@
     {
       "id": "layer:infrastructure",
       "name": "安装、运行与 CI/CD",
-      "description": "提供系统安装、服务启动、卸载、质量检查、翻译更新脚本以及 GitHub Actions 自动化流程。",
+      "description": "包含安装与卸载脚本、显示会话和 systemd 启动定义、质量检查、翻译构建及 GitHub Actions 流程。",
       "nodeIds": [
+        "config:scripts/system-dependencies.json",
+        "file:scripts/build_docs.sh",
+        "file:scripts/check_code.sh",
+        "file:scripts/KlipperScreen-install.sh",
+        "file:scripts/KlipperScreen-start.sh",
+        "file:scripts/KlipperScreen.desktop",
+        "file:scripts/KlipperScreen.service",
+        "file:scripts/sample-android-adb.sh",
+        "file:scripts/sample-launch-remote-xserver.sh",
+        "file:scripts/Uninstall.sh",
+        "file:scripts/update_translation_files.sh",
+        "file:scripts/xsdl_wrapper.sh",
         "pipeline:.github/workflows/codeql.yml",
         "pipeline:.github/workflows/docs.yml",
         "pipeline:.github/workflows/linter.yml",
         "pipeline:.github/workflows/missing_log.yml",
-        "file:scripts/KlipperScreen-install.sh",
-        "file:scripts/KlipperScreen-start.sh",
-        "file:scripts/Uninstall.sh",
-        "file:scripts/build_docs.sh",
-        "file:scripts/check_code.sh",
-        "file:scripts/sample-android-adb.sh",
-        "file:scripts/sample-launch-remote-xserver.sh",
-        "config:scripts/system-dependencies.json",
-        "file:scripts/update_translation_files.sh",
-        "file:scripts/xsdl_wrapper.sh",
-        "file:scripts/KlipperScreen.desktop",
-        "file:scripts/KlipperScreen.service"
+        "resource:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.mo"
       ]
     },
     {
       "id": "layer:documentation",
-      "name": "文档与维护指南",
-      "description": "覆盖安装、硬件、配置、面板开发、故障排查、版本变更和依赖说明，支撑部署与贡献维护。",
+      "name": "用户与开发文档",
+      "description": "覆盖安装部署、硬件适配、配置方法、面板开发、故障排查、版本变更、依赖说明及文档站点样式。",
       "nodeIds": [
         "document:CHANGELOG.md",
-        "document:README.md",
         "document:docs/Android.md",
         "document:docs/Backends.md",
+        "document:docs/breaking.md",
+        "document:docs/changelog.md",
         "document:docs/Configuration.md",
         "document:docs/Contact.md",
         "document:docs/Developers.md",
         "document:docs/FAQ.md",
         "document:docs/Hardware.md",
+        "document:docs/Hardware/GPIO_35.md",
+        "document:docs/Hardware/HDMI.md",
+        "document:docs/index.md",
         "document:docs/Installation.md",
+        "document:docs/macros.md",
         "document:docs/Multi_instance.md",
         "document:docs/Panels.md",
-        "document:docs/Quicktips.md",
-        "document:docs/Theming.md",
-        "document:docs/Thumbnails.md",
-        "document:docs/Translations.md",
-        "document:docs/Troubleshooting.md",
-        "document:docs/Updating.md",
-        "document:docs/VNC.md",
-        "document:docs/breaking.md",
-        "document:docs/changelog.md",
-        "document:docs/index.md",
         "document:docs/Panels/Job_status.md",
         "document:docs/Panels/Screws.md",
         "document:docs/Panels/Temperature.md",
         "document:docs/Panels/Zcalibrate.md",
+        "document:docs/Quicktips.md",
+        "document:docs/requirements.txt",
+        "document:docs/Theming.md",
+        "document:docs/Thumbnails.md",
+        "document:docs/Translations.md",
+        "document:docs/Troubleshooting.md",
         "document:docs/Troubleshooting/Desktop.md",
         "document:docs/Troubleshooting/FBturbo.md",
-        "document:docs/Troubleshooting/Framebuffer.md",
         "document:docs/Troubleshooting/Framebuffer_id.md",
+        "document:docs/Troubleshooting/Framebuffer.md",
         "document:docs/Troubleshooting/Last_resort.md",
         "document:docs/Troubleshooting/Network.md",
         "document:docs/Troubleshooting/Physical_Install.md",
         "document:docs/Troubleshooting/Rotation.md",
         "document:docs/Troubleshooting/Touch_issues.md",
         "document:docs/Troubleshooting/VC_ERROR.md",
-        "document:scripts/KlipperScreen-requirements.txt",
+        "document:docs/Updating.md",
+        "document:docs/VNC.md",
+        "document:README.md",
         "document:scripts/dev-requirements.txt",
-        "document:docs/Hardware/GPIO_35.md",
-        "document:docs/Hardware/HDMI.md",
-        "document:docs/macros.md",
-        "document:docs/requirements.txt",
-        "document:styles/printers/readme.md"
+        "document:scripts/KlipperScreen-requirements.txt",
+        "document:styles/printers/readme.md",
+        "file:docs/stylesheets/extra.css"
       ]
     }
   ],
   "tour": [
     {
       "order": 1,
-      "title": "项目定位",
-      "description": "先从 README 了解 KlipperScreen 是 Klipper 与 Moonraker 的触摸屏界面，以及文档、翻译和社区资源从哪里进入。它给后续导览建立边界：本项目负责交互与状态呈现，不承担打印机的实时运动控制。",
-      "nodeIds": [
-        "document:README.md"
-      ]
-    },
-    {
-      "order": 2,
-      "title": "应用启动编排",
-      "description": "screen.py 是确认过的实际运行入口，也是依赖图中扇出最高的文件。它创建 GTK 应用和主窗口，装配配置、通信、打印机模型与面板路由，因此先读它可以建立完整的运行时骨架。",
+      "title": "应用启动入口",
+      "description": "从 screen.py 开始理解 KlipperScreen 的完整运行轮廓：它创建 GTK 主窗口，加载配置与主题，并建立到 Moonraker 的连接。这个入口还统一协调面板导航、打印机状态、耗材异常与断电恢复，是后续各子系统汇合的位置。",
       "nodeIds": [
         "file:screen.py"
       ],
-      "languageLesson": "Python GUI 通常由事件循环驱动；入口负责组装对象和注册回调，具体工作应留在模型、传输和面板模块中完成。"
+      "languageLesson": "Python 的主控制器通常通过组合多个职责明确的对象来完成启动编排；入口文件适合展示依赖关系，但具体实现应下沉到独立模块。"
     },
     {
-      "order": 3,
-      "title": "配置与菜单",
-      "description": "配置层为入口提供打印机连接、主题、语言、预热项和菜单结构，并处理 include、校验与用户设置持久化。理解这里之后，后续看到的面板可见性和运行参数就能追溯到统一来源，而不是散落在各个界面中。",
-      "nodeIds": [
-        "file:ks_includes/config.py"
-      ]
-    },
-    {
-      "order": 4,
-      "title": "Moonraker 通信",
-      "description": "入口直接装配 REST、Unix 域套接字和 WebSocket 三种连接能力：REST 用于建连前查询与资源读取，UDS 和 WebSocket 承担 JSON-RPC 消息交换。MoonrakerApi 位于传输之上，把打印、温控、文件和对象查询转换成一致的高层调用，避免功能面板各自拼装协议。",
-      "nodeIds": [
-        "file:ks_includes/KlippyRest.py",
-        "file:ks_includes/KlippyUDS.py",
-        "file:ks_includes/KlippyWebsocket.py",
-        "file:ks_includes/MoonrakerApi.py"
-      ],
-      "languageLesson": "这组模块体现门面模式：界面调用稳定的 MoonrakerApi，底层传输则分别处理 HTTP、WebSocket 或本机套接字的连接细节。"
-    },
-    {
-      "order": 5,
-      "title": "事件与打印机状态",
-      "description": "通信建立后，notification_handler 将 Moonraker 通知按连接、对象、文件、电源等类别分发，printer.py 则保存配置与实时对象状态。这个事件到模型的路径把异步协议消息整理成加热器、风扇、传感器和工具等界面可直接消费的视图。",
-      "nodeIds": [
-        "file:ks_includes/notification_handler.py",
-        "file:ks_includes/printer.py"
-      ]
-    },
-    {
-      "order": 6,
-      "title": "GTK 公共层",
-      "description": "KlippyGtk 统一创建控件、加载主题资源并管理对话框，ScreenPanel 则是多数功能面板共同依赖的基类。BasePanel 在它们之上提供始终可见的标题栏、导航、时间与 IP，使动态加载的功能面板共享一致的触控交互外壳。",
+      "order": 2,
+      "title": "GTK 界面骨架",
+      "description": "在主窗口之下，KlippyGtk.py 统一构造响应式控件、对话框和主题图片，screen_panel.py 为具体页面提供共享能力。base_panel.py 再包裹全局标题栏、操作栏、温度、耗材和网络信息，使页面切换时公共状态保持一致。",
       "nodeIds": [
         "file:ks_includes/KlippyGtk.py",
         "file:ks_includes/screen_panel.py",
         "file:panels/base_panel.py"
       ],
-      "languageLesson": "GTK3 采用组合式控件树和信号回调；公共工厂与基类用于统一触控尺寸、主题和生命周期，而具体面板只组织业务控件。"
+      "languageLesson": "GTK 界面采用控件树与信号回调模型；把控件工厂和页面基类集中起来，可以让触屏尺寸适配与公共交互保持一致。"
+    },
+    {
+      "order": 3,
+      "title": "面板导航体系",
+      "description": "有了界面骨架后，menu.py 提供通用菜单呈现，main_menu.py 将温度设备、曲线和功能入口组织成首页体验。printer_select.py 则把多打印机连接入口纳入同一套面板导航，让一个触屏客户端可以管理不同设备。",
+      "nodeIds": [
+        "file:panels/menu.py",
+        "file:panels/main_menu.py",
+        "file:panels/printer_select.py"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "核心触屏操作",
+      "description": "job_status.py 是打印中的信息与控制中心，聚合进度、温度、坐标、耗材和暂停恢复操作。temperature.py、move.py 与 extrude.py 分别覆盖热管理、轴运动和挤出控制，展示面板如何把用户动作转换为受打印机状态约束的命令。",
+      "nodeIds": [
+        "file:panels/job_status.py",
+        "file:panels/temperature.py",
+        "file:panels/move.py",
+        "file:panels/extrude.py"
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Moonraker 通信",
+      "description": "界面操作通过 MoonrakerApi.py 形成面向业务的请求，再由 KlippyWebsocket.py 维持实时双向连接与事件订阅。KlippyRest.py 处理适合 HTTP 的请求，KlippyUDS.py 则支持本机 Unix 域套接字路径，共同把 GTK 客户端与 Moonraker 解耦。",
+      "nodeIds": [
+        "file:ks_includes/MoonrakerApi.py",
+        "file:ks_includes/KlippyWebsocket.py",
+        "file:ks_includes/KlippyRest.py",
+        "file:ks_includes/KlippyUDS.py"
+      ],
+      "languageLesson": "WebSocket 适合持续推送状态变化，REST 适合独立请求；在同一客户端中分离两类传输，可让实时订阅与一次性操作各自保持清晰。"
+    },
+    {
+      "order": 6,
+      "title": "打印机状态模型",
+      "description": "通信层收到的数据由 printer.py 整理为打印机配置、实时对象状态和温度历史等界面可消费视图。notification_handler.py 分发 Moonraker 通知，files.py 管理打印文件与元数据，使面板不必直接理解底层消息格式。",
+      "nodeIds": [
+        "file:ks_includes/printer.py",
+        "file:ks_includes/notification_handler.py",
+        "file:ks_includes/files.py"
+      ]
     },
     {
       "order": 7,
-      "title": "文件到打印作业",
-      "description": "KlippyFiles 维护 Moonraker 的 G-code 文件、目录、缩略图与元数据缓存，并把变化通过回调交给界面。gcodes.py 将这些数据组织成文件浏览和打印入口，job_status.py 再把已启动作业的进度、温度、坐标和暂停恢复操作汇总成运行视图。",
+      "title": "配置驱动界面",
+      "description": "config.py 负责发现、包含、校验和合并配置，并生成菜单、预热项、语言环境与可持久化选项。defaults.conf 提供基础默认值，main_menu.conf 和 print_menu.conf 再利用打印机能力、Moonraker 服务及运行状态动态决定触屏上显示哪些入口。",
       "nodeIds": [
-        "file:ks_includes/files.py",
-        "file:panels/gcodes.py",
-        "file:panels/job_status.py"
-      ]
+        "file:ks_includes/config.py",
+        "file:config/defaults.conf",
+        "file:config/main_menu.conf",
+        "file:config/print_menu.conf"
+      ],
+      "languageLesson": "声明式配置把“显示什么”与 Python 控制逻辑分开；条件化菜单让同一程序适配不同硬件能力，而无需为每个机型复制界面代码。"
     },
     {
       "order": 8,
-      "title": "日常设备控制",
-      "description": "主菜单把温度设备与常用入口集中起来，移动、挤出和温控面板分别封装点动归零、工具与耗材操作、预热和 PID 校准。它们依赖前面建立的打印机状态和 Moonraker API，因此用户操作能够经过统一命令通道并由订阅状态反馈结果。",
+      "title": "本地化流程",
+      "description": "KlipperScreen.pot 汇总界面消息模板，简体中文 KlipperScreen.po 保存可编辑译文与 gettext 元数据。update_translation_files.sh 负责同步翻译源，使新增面板文案能够进入统一的本地化工作流。",
       "nodeIds": [
-        "file:panels/main_menu.py",
-        "file:panels/move.py",
-        "file:panels/extrude.py",
-        "file:panels/temperature.py"
-      ]
+        "file:ks_includes/locales/KlipperScreen.pot",
+        "file:ks_includes/locales/zh_CN/LC_MESSAGES/KlipperScreen.po",
+        "file:scripts/update_translation_files.sh"
+      ],
+      "languageLesson": "gettext 以 msgid 作为源消息键、msgstr 作为目标语言译文；POT 是模板，PO 是可编辑翻译源，运行时通常使用编译后的 MO 文件。"
     },
     {
       "order": 9,
-      "title": "网络系统集成",
-      "description": "网络面板不是直接执行系统命令，而是通过 sdbus_nm 访问 NetworkManager，完成接口发现、Wi-Fi 扫描、认证、连接与状态监控。这个分层让 GTK 面板专注于输入和呈现，同时把 D-Bus 与网络配置细节集中在可替换的系统集成模块中。",
+      "title": "主题与样式",
+      "description": "base.css 定义按钮、列表、标题栏、键盘和图表等共享 GTK 样式，base.conf 提供主题级颜色配置。material-light 的 style.css 与 style.conf 在基础层之上形成完整外观，说明视觉变化如何独立于面板业务逻辑。",
       "nodeIds": [
-        "file:ks_includes/sdbus_nm.py",
-        "file:panels/network.py"
-      ]
+        "file:styles/base.css",
+        "file:styles/base.conf",
+        "file:styles/material-light/style.css",
+        "file:styles/material-light/style.conf"
+      ],
+      "languageLesson": "GTK3 CSS 借用 Web CSS 的选择器与属性思路，但作用对象是 GTK 控件；共享基础样式配合主题覆盖可减少重复并保持状态样式一致。"
     },
     {
       "order": 10,
-      "title": "双喷头偏移校准",
-      "description": "offset_control.py 实现双喷头 XYZ 偏移的 4×4 蛇形测点流程，并从订阅状态收集和保存结果。offsetmap.py 把同一批测量数据绘制为带数值和颜色的 GTK 网格，这一组文件展示了定制机器工作流如何同时扩展命令编排与可视化。",
+      "title": "网络连接管理",
+      "description": "network.py 将有线、无线、IP、信号和认证流程呈现为触屏操作。sdbus_nm.py 通过系统 D-Bus 封装 NetworkManager 的扫描、连接与状态监控，让网络面板可以专注于交互和错误反馈。",
       "nodeIds": [
-        "file:panels/offset_control.py",
-        "file:ks_includes/offsetmap.py"
-      ]
+        "file:panels/network.py",
+        "file:ks_includes/sdbus_nm.py"
+      ],
+      "languageLesson": "D-Bus 是 Linux 桌面与系统服务常用的进程间通信总线；客户端通过代理对象调用 NetworkManager，而不是直接修改底层网络配置文件。"
     },
     {
       "order": 11,
-      "title": "部署与质量门禁",
-      "description": "systemd 服务定义了 KlipperScreen 在专用图形会话中等待系统依赖并启动 screen.py 的方式，把第 2 步的入口落到设备运行环境。GitHub Actions 的 linter 流水线则对入口、公共层和面板运行 Ruff 检查与格式化，作为代码进入部署流程前的自动质量门禁。",
+      "title": "安装与服务部署",
+      "description": "KlipperScreen-install.sh 准备运行环境与系统集成，KlipperScreen-start.sh 负责实际启动进程。KlipperScreen.service 将应用交给 systemd 管理，KlipperScreen.desktop 补充桌面会话入口，最终把前面介绍的 Python、GTK、配置和资源组合成可启动的触屏应用。",
       "nodeIds": [
+        "file:scripts/KlipperScreen-install.sh",
+        "file:scripts/KlipperScreen-start.sh",
         "file:scripts/KlipperScreen.service",
-        "pipeline:.github/workflows/linter.yml"
+        "file:scripts/KlipperScreen.desktop"
       ],
-      "languageLesson": "CI 的 YAML 将触发条件、作业和顺序步骤声明化；本项目用同一条 Ruff 流程同时检查 Python 语义风格与格式一致性。"
+      "languageLesson": "systemd 单元声明服务的启动命令、依赖与重启策略；安装脚本负责一次性部署，服务单元负责之后每次开机的稳定运行。"
     }
   ]
 }

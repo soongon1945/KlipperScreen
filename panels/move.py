@@ -294,13 +294,18 @@ class Panel(ScreenPanel):
         config = self._printer.get_config_section(section)
         limit_value = config.get(option) if config else None
         if limit_value is None:
-            return distance
+            # Missing calibration data must disable manual Z movement. Falling
+            # back to the wider software travel can hit a physical boundary.
+            logging.error(f"Missing Z movement limit: [{section}] {option}")
+            self._screen.show_popup_message(message)
+            return None
         try:
             limit = float(limit_value)
             current_z = float(position[2])
         except (TypeError, ValueError):
             logging.error(f"Invalid Z movement limit: [{section}] {option}={limit_value}")
-            return distance
+            self._screen.show_popup_message(message)
+            return None
 
         remaining = current_z - limit if direction == "-" else limit - current_z
         if remaining <= 0.0001:

@@ -264,7 +264,13 @@ class Panel(ScreenPanel):
         #if self._printer.get_stat("toolhead", "homed_axes") != "xyz":
         #    self._screen._ws.api.gcode_script("G28")
         #self._move_to_position(*self._get_calibration_location())
-        script.extend(("G28", "G0 Z10 F300", "G0 X0 Y0 F1000"))
+        script.append("G28")
+        if self._printer.config_section_exists("bed_mesh"):
+            # A machine homing override may reload the default mesh during G28.
+            # Clear it again so physical Z calibration does not bake a local
+            # mesh correction into position_endstop and apply it twice in print.
+            script.append("BED_MESH_CLEAR")
+        script.extend(("G0 Z10 F300", "G0 X0 Y0 F1000"))
         self.bmc_points = self._printer.get_stat('bed_mesh', 'bmc_points')
         #if "Z_ENDSTOP_CALIBRATE" in command:
         #    x_offset = y_offset = None

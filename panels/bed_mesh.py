@@ -269,8 +269,13 @@ class Panel(ScreenPanel):
         # heating, or leveling error prevents later calibration commands.
         script = ["G28"]
         self._screen.show_popup_message(_("Heating. Calibration will begin when the temperature reaches"), level=1)
+        # Preserve a material-specific preheat target instead of cooling every
+        # calibration to 65C; probing at the print temperature captures the
+        # large-bed thermal shape the user will actually print against.
+        bed_target = float(self._printer.get_stat("heater_bed", "target") or 0)
+        bed_calibration_temp = max(65, bed_target)
         script.append("M104 T0 S140")
-        script.append("M190 S65")
+        script.append(f"M190 S{bed_calibration_temp:g}")
         if self._printer.config_section_exists("stepper_z") \
                 and self._printer.get_config_section("stepper_z")['endstop_pin'].startswith("probe"):
             script.append("PROBE_ON")

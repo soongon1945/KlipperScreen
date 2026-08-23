@@ -1220,3 +1220,12 @@ msgstr "切换1头"
 
 msgid "Switch to Tool 2"
 msgstr "切换2头"
+
+msgid "Z position is unavailable"
+msgstr "Z位置不可用"
+
+msgid "Platform height limit reached"
+msgstr "已到达校准平台高度"
+
+msgid "Z max limit reached"
+msgstr "已到达Z最大限位"

@@ -276,12 +276,44 @@ class Panel(ScreenPanel):
         self.labels[f"{distance}"].get_style_context().add_class("horizontal_togglebuttons_active")
         self.distance = distance
 
+    def limit_z_distance(self, direction, distance):
+        position = self._printer.get_stat("toolhead", "position")
+        if not position or len(position) < 3:
+            self._screen.show_popup_message(_("Z position is unavailable"))
+            return None
+
+        # The calibrated endstop and Z-max values are mechanical coordinates.
+        # Compare them with toolhead.position so G-code offsets and bed meshes
+        # cannot allow a manual move past either physical platform boundary.
+        if direction == "-":
+            section, option = "stepper_z", "position_endstop"
+            message = _("Platform height limit reached")
+        else:
+            section, option = "probe", "z_max_position"
+            message = _("Z max limit reached")
+        config = self._printer.get_config_section(section)
+        limit_value = config.get(option) if config else None
+        if limit_value is None:
+            return distance
+        try:
+            limit = float(limit_value)
+            current_z = float(position[2])
+        except (TypeError, ValueError):
+            logging.error(f"Invalid Z movement limit: [{section}] {option}={limit_value}")
+            return distance
+
+        remaining = current_z - limit if direction == "-" else limit - current_z
+        if remaining <= 0.0001:
+            self._screen.show_popup_message(message)
+            return None
+        return min(distance, remaining)
+
     def move(self, widget, axis, direction):
         axis = axis.lower()
         if self._config.get_config()["main"].getboolean(f"invert_{axis}", False) and axis != "z":
             direction = "-" if direction == "+" else "+"
 
-        dist = f"{direction}{self.distance}"
+        distance = float(self.distance)
         config_key = "move_speed_z" if axis == "z" else "move_speed_xy"
         speed = (
             None if self.ks_printer_cfg is None else self.ks_printer_cfg.getint(config_key, None)
@@ -294,6 +326,13 @@ class Panel(ScreenPanel):
         # were removed from KlippyGcodes, so send the current command directly.
         if self._printer.get_stat("toolhead", "homed_axes") != "xyz":
             self._screen._ws.api.gcode_script("G28")
+            if axis == "z":
+                return
+        if axis == "z":
+            distance = self.limit_z_distance(direction, distance)
+            if distance is None:
+                return
+        dist = f"{direction}{distance:g}"
         script = f"{KlippyGcodes.MOVE_RELATIVE}\nG0 {axis}{dist} F{speed}"
         self._screen._send_action(widget, "printer.gcode.script", {"script": script})
         if self._printer.get_stat("gcode_move", "absolute_coordinates"):

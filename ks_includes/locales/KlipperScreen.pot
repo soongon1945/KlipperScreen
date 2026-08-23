@@ -1186,3 +1186,12 @@ msgstr ""
 
 msgid "Switch to Tool 2"
 msgstr ""
+
+msgid "Z position is unavailable"
+msgstr ""
+
+msgid "Platform height limit reached"
+msgstr ""
+
+msgid "Z max limit reached"
+msgstr ""

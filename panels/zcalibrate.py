@@ -53,6 +53,7 @@ class Panel(ScreenPanel):
         self.z_hop_speed = 15.0
         self.z_hop = 5.0
         self._last_z_position = None
+        self._probe_calibrate_bed_z = None
         self._pending_zmax_position = None
         self.probe = self._printer.get_probe()
         if self.probe:
@@ -185,6 +186,8 @@ class Panel(ScreenPanel):
             return
         selected = model[iterable][0]
         self._selected_command = selected
+        self._last_z_position = None
+        self._probe_calibrate_bed_z = None
         if self._waiting_for_zmax_confirm and "ZMAX_PROBE_CALIBRATE" not in selected:
             self._waiting_for_zmax_confirm = False
         self._update_offset_labels()
@@ -260,6 +263,9 @@ class Panel(ScreenPanel):
             self._screen.show_popup_message(_("Aborting previous probe calibration, start again"))
             return
 
+        self._last_z_position = None
+        self._probe_calibrate_bed_z = None
+        self._update_offset_labels()
         self.buttons_homing()
         script = ["SET_GCODE_OFFSET Z=0"]
         if self._printer.config_section_exists("bed_mesh"):
@@ -404,9 +410,14 @@ class Panel(ScreenPanel):
                     self.buttons_calibrating()
                 else:
                     self.buttons_not_calibrating()
-            if data.get("probe", {}).get("zmax_calibration_pending"):
+            probe_data = data.get("probe", {})
+            calibrate_bed_z = probe_data.get("probe_calibrate_bed_z")
+            if calibrate_bed_z is not None:
+                self._probe_calibrate_bed_z = float(calibrate_bed_z)
+                self._update_offset_labels()
+            if probe_data.get("zmax_calibration_pending"):
                 self._waiting_for_zmax_confirm = True
-                self._pending_zmax_position = data["probe"].get(
+                self._pending_zmax_position = probe_data.get(
                     "zmax_pending_position"
                 )
                 self._update_offset_labels()
@@ -448,6 +459,12 @@ class Panel(ScreenPanel):
             and "Z_ENDSTOP_CALIBRATE" in self._selected_command
         )
 
+    def _is_probe_selected(self):
+        return (
+            self._selected_command is not None
+            and self._selected_command.startswith("PROBE_CALIBRATE")
+        )
+
     def _update_offset_labels(self):
         if "zoffset_saved" not in self.widgets:
             return
@@ -481,6 +498,24 @@ class Panel(ScreenPanel):
             else:
                 new_endstop = self.z_position_endstop - self._last_z_position
                 self.widgets["zoffset"].set_text(f"{new_endstop:.3f}")
+            return
+        if self._is_probe_selected():
+            # Match ProbeCommandHelper.probe_calibrate_finalize exactly:
+            # saved offset - manual nozzle Z + automatic probe bed Z.
+            self.widgets["offset_name"].set_text(_("Probe Offset") + ": ")
+            self.widgets["zoffset_saved"].set_text(f"{self.z_offset:.3f}")
+            if (
+                self._last_z_position is None
+                or self._probe_calibrate_bed_z is None
+            ):
+                self.widgets["zoffset"].set_text("?")
+            else:
+                new_offset = (
+                    self.z_offset
+                    - self._last_z_position
+                    + self._probe_calibrate_bed_z
+                )
+                self.widgets["zoffset"].set_text(f"{new_offset:.3f}")
             return
         self.widgets["offset_name"].set_text(_("Probe Offset") + ": ")
         self.widgets["zoffset_saved"].set_text(f"{self.z_offset:.3f}")

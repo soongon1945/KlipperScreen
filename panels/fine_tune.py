@@ -66,8 +66,8 @@ class Panel(ScreenPanel):
             extgrid.attach(self.labels[f"edelta{i}"], j, 0, 1, 1)
         grid = Gtk.Grid(column_homogeneous=True)
 
-        self.labels["z+"] = self._gtk.Button("z-farther", "Z+", "color1")
-        self.labels["z-"] = self._gtk.Button("z-closer", "Z-", "color1")
+        self.labels["z+"] = self._gtk.Button("z-farther", _("Lower Platform (Z+)"), "color1")
+        self.labels["z-"] = self._gtk.Button("z-closer", _("Raise Platform (Z-)"), "color1")
         self.labels["zoffset"] = self._gtk.Button(
             "refresh", "  0.00" + _("mm"), "color1", self.bts, Gtk.PositionType.LEFT, 1
         )

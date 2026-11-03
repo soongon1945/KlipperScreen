@@ -84,6 +84,9 @@ class KlipperScreen(Gtk.ApplicationWindow):
         # Set when a debounced "no filament" verdict has been confirmed
         # against a freshly pulled subscription snapshot (see charge_filament).
         self.runout_verified = False
+        # configfile warnings already surfaced once, so a stale deprecation
+        # notice is not re-popped over a later, unrelated shutdown message
+        self.shown_warnings = set()
 
         self.server_info = None
         self.files = None
@@ -223,8 +226,17 @@ class KlipperScreen(Gtk.ApplicationWindow):
             )
         else:
             self.set_screenblanking_timeout(self._config.get_main_config().get("screen_blanking"))
-            for warning in self.printer.warnings:
-                self.show_popup_message(f"Klipper:\n{warning['message']}", level=2)
+            # Only surface configfile warnings on a normal return to ready.
+            # On shutdown/error the splash already carries the real state
+            # message, and stacking stale deprecation notices above it has
+            # misattributed unrelated MCU shutdowns (2026-11-02 K400).
+            if state == "ready":
+                for warning in self.printer.warnings:
+                    msg = warning.get("message", "")
+                    if msg in self.shown_warnings:
+                        continue
+                    self.shown_warnings.add(msg)
+                    self.show_popup_message(f"Klipper:\n{msg}", level=2)
         callback()
         return False
 
